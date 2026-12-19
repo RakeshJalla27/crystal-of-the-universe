@@ -1,4 +1,4 @@
-# Crystal of the Universe
+# Crystals of the Universe - by Srijan Jalla
 
 A space adventure for iPad. Fly a jet from Earth through the Solar System and three imaginary universes, collect a crystal on every planet, beat the Crystal Guardian, then fly home.
 
@@ -15,7 +15,7 @@ Or, from Terminal on the Mac with the GitHub CLI (`gh`) installed and logged in:
 
 ```bash
 cd crystal-of-the-universe
-git init && git add . && git commit -m "Crystal of the Universe"
+git init && git add . && git commit -m "Crystals of the Universe"
 gh repo create crystal-of-the-universe --public --source=. --push
 gh api -X POST "repos/{owner}/crystal-of-the-universe/pages" -f "source[branch]=main" -f "source[path]=/"
 ```
@@ -24,7 +24,7 @@ gh api -X POST "repos/{owner}/crystal-of-the-universe/pages" -f "source[branch]=
 
 1. Open the GitHub Pages link in **Safari** on the iPad.
 2. Tap **Share**, then **Add to Home Screen**. If you see **Open as Web App**, keep it switched on. Then tap **Add**.
-3. Start the game from the new **Crystal** icon. Open it once while online so it is saved for offline play.
+3. Start the game from the new **Crystals** icon. Open it once while online so it is saved for offline play.
 
 ## Updating the game
 

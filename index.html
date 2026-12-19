@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Crystal of the Universe</title>
+<title>Crystals of the Universe - by Srijan Jalla</title>
 <meta name="claude:search" content="A space shooter game for iPad where you fly a jet from Earth across the Solar System and imaginary universes to collect a crystal on each planet. You steer by dragging, fire bullets and homing missiles at asteroids, enemy jets and monsters, then beat a final guardian boss and fly home. Colourful hand-drawn space art, planet visits with friendly aliens, a star shop, and English, Telugu and Swedish text.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Crystal">
+<meta name="apple-mobile-web-app-title" content="Crystals">
 <meta name="theme-color" content="#04051a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -59,6 +59,7 @@ svg{width:1em;height:1em;display:block}
 .title{font-size:clamp(46px,7.4vw,92px);line-height:1.02;font-weight:800;letter-spacing:.5px;max-width:16ch;
   background:linear-gradient(180deg,#ffffff 10%,#bff8ff 45%,#ff9ee6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(94,240,255,.45))}
 body.te .title{line-height:1.3}
+.byline{font-size:clamp(22px,2.6vw,32px);font-weight:700;color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6);margin-top:-6px}
 .tagline{font-size:clamp(20px,2.4vw,28px);color:#cfe0ff;margin-bottom:10px}
 .lang-row{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:center}
 .corner-tr{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(22px,env(safe-area-inset-right))}
@@ -211,7 +212,8 @@ body.portrait #rotate{display:flex}
 <section class="screen" id="s-title">
   <div class="title-wrap">
     <canvas id="title-crystal" width="380" height="380"></canvas>
-    <h1 class="title" data-t="title">Crystal of the Universe</h1>
+    <h1 class="title" data-t="title">Crystals of the Universe</h1>
+    <p class="byline" data-t="byline">by Srijan Jalla</p>
     <p class="tagline" data-t="tagline"></p>
     <button class="btn big" id="btn-play" data-t="play">Play</button>
     <div class="lang-row" id="title-langs"></div>
@@ -292,7 +294,8 @@ const LANG_NAMES = { en: 'English', te: 'తెలుగు', sv: 'Svenska' };
 
 const STR = {
   en: {
-    title: 'Crystal of the Universe',
+    title: 'Crystals of the Universe',
+    byline: 'by Srijan Jalla',
     tagline: 'A space adventure to find every crystal',
     play: 'Play',
     settings: 'Settings',
@@ -361,7 +364,8 @@ const STR = {
   },
 
   te: {
-    title: 'విశ్వ స్ఫటికం',
+    title: 'విశ్వ స్ఫటికాలు',
+    byline: 'Srijan Jalla రూపొందించిన ఆట',
     tagline: 'ప్రతి స్ఫటికాన్ని కనుగొనే అంతరిక్ష సాహసం',
     play: 'ఆడండి',
     settings: 'సెట్టింగ్‌లు',
@@ -430,7 +434,8 @@ const STR = {
   },
 
   sv: {
-    title: 'Universums kristall',
+    title: 'Universums kristaller',
+    byline: 'av Srijan Jalla',
     tagline: 'Ett rymdäventyr för att hitta alla kristaller',
     play: 'Spela',
     settings: 'Inställningar',
@@ -2037,7 +2042,7 @@ function applyI18n() {
   document.documentElement.lang = settings.lang;
   document.body.classList.toggle('te', settings.lang === 'te');
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T(el.dataset.t); });
-  document.title = T('title');
+  document.title = T('title') + ' - ' + T('byline');
 }
 function rerender() {
   applyI18n();
