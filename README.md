@@ -1,6 +1,6 @@
 # Crystals of the Universe - by Srijan Jalla
 
-A space adventure for iPad. Fly a jet from Earth through the Solar System and three imaginary universes, collect a crystal on every planet, beat the Crystal Guardian, then fly home.
+A space adventure for iPad. Fly a jet from Earth through the Solar System, real star constellations and four imaginary universes, collect a crystal at every stop (24 in all), beat the Crystal Guardian, then fly home.
 
 It is a web app: no App Store, no Xcode, no Apple developer account. Once it is on the iPad's Home Screen it opens full screen and works offline.
 
@@ -38,8 +38,11 @@ Upload the changed files to the repo again. The iPad picks up the new version th
 - **More missiles:** rocket pickups while flying, gifts from planet people, or the Star shop (8 stars).
 - **Healing:** heart pickups while flying, gifts from planet people, or the Star shop (10 stars).
 - **Shield and lightning** pickups: a few seconds of protection, or double bullets.
+- **Difficulty:** pick Easy, Medium or Hard on the map right before each flight. Each pilot keeps their own choice. Hard gives double stars.
+- **Hangar:** spend stars on weapons (Triple Shot, Flame Thrower, Laser Beam), upgrades (Armor, Star Magnet, Missile Rack) and jet paint jobs.
+- **Switching weapons:** every weapon you own appears as a round button along the bottom while flying. Tap one to switch (keys 1-4 on a keyboard).
 - Each player creates their own pilot (character, name, suit color). Progress is saved per pilot on the iPad.
-- **Settings:** language (English, Telugu, Swedish), difficulty, auto-fire, sound and music.
+- **Settings:** language (English, Telugu, Swedish), auto-fire, sound and music.
 
 ## Changing text or game balance
 
@@ -47,7 +50,7 @@ Everything is in `index.html`, in plain readable JavaScript:
 
 - **All text in the three languages** is near the top of the script, in `STR` (search for `TEXT IN THREE LANGUAGES`).
 - **Planet facts, gifts and names:** `PLANETS` (search for `GAME DATA`).
-- **Difficulty:** `DIFF`. Shop prices: `COST_MISSILES`, `COST_REPAIR`.
+- **Difficulty:** `DIFF`. Star shop prices: `COST_MISSILES`, `COST_REPAIR`. Hangar items and prices: `WEAPONS`, `UPGRADES`, `PAINTS`.
 
 ## Credits
 

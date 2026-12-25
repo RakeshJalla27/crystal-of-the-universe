@@ -101,8 +101,10 @@ body.te .title{line-height:1.3}
 .pilot-chip span{font-size:22px;font-weight:800;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stats{flex:1;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .stats span{display:flex;align-items:center;gap:6px;background:var(--glass);border-radius:999px;padding:6px 14px 4px;font-size:20px;box-shadow:inset 0 0 0 2px var(--line)}
-.uni-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.tab{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 20px 0;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 2px var(--line);font-size:19px;font-weight:700}
+.uni-tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 4px}
+.uni-tabs::-webkit-scrollbar{display:none}
+.uni-tabs>:first-child{margin-left:auto}.uni-tabs>:last-child{margin-right:auto}
+.tab{display:flex;align-items:center;gap:6px;min-height:46px;padding:4px 16px 0;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 2px var(--line);font-size:17px;font-weight:700;white-space:nowrap;flex:none}
 .tab.on{background:linear-gradient(180deg,#ffe6a0,#ffc53d);color:#3a2400;box-shadow:0 0 18px rgba(255,214,107,.45)}
 .tab:disabled{opacity:.45}
 .tab svg{width:18px;height:18px}
@@ -203,6 +205,54 @@ body.portrait #rotate{display:flex}
 
 @media (max-height:700px){.btn.big{min-height:58px;font-size:26px}.hud-btn.missile{width:112px;height:112px}.dest-text p{font-size:18px}.pc-face{width:110px;height:110px}.pilot-card{min-height:210px}}
 
+/* hangar button on the map */
+.btn.gold{background:linear-gradient(180deg,#fff1b8 0%,#ffd66b 45%,#ffa92e 100%);box-shadow:0 5px 0 #a8620e,0 0 24px rgba(255,214,107,.45);color:#3a2400}
+.hangar-btn{min-height:52px;font-size:21px;padding:4px 20px 2px 14px;flex:none}
+.hangar-btn img{width:30px;height:30px}
+.hangar-btn.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 5px 0 #a8620e,0 0 34px 8px rgba(255,214,107,.8)}}
+/* difficulty picker on the map */
+.diff-pick{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.diff-pick .dl{font-size:16px;color:var(--muted)}
+.diff-pick .seg{display:flex;gap:6px}
+.chip.sm{min-height:44px;padding:4px 14px 0;font-size:18px}
+.diff-pick .dd{font-size:15px;color:#d2dcff;font-weight:500;max-width:300px;text-align:center}
+/* weapon switcher during flight */
+#weapon-bar{position:absolute;right:calc(max(28px,env(safe-area-inset-right)) + 152px);bottom:calc(max(26px,env(safe-area-inset-bottom)) + 30px);display:flex;gap:10px;pointer-events:auto}
+.hud.manual #weapon-bar{right:calc(max(28px,env(safe-area-inset-right)) + 272px)}
+#weapon-bar:empty{display:none}
+.wbtn{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:rgba(10,14,44,.72);box-shadow:inset 0 0 0 3px rgba(150,185,255,.35)}
+.wbtn img{width:50px;height:50px}
+.wbtn.on{background:rgba(94,240,255,.25);box-shadow:inset 0 0 0 4px var(--cyan),0 0 22px rgba(94,240,255,.6);transform:scale(1.08)}
+/* hangar */
+.wallet.big{display:flex;align-items:center;gap:8px;background:var(--glass);border-radius:999px;padding:6px 18px 4px;font-size:26px;font-weight:800;box-shadow:inset 0 0 0 2px var(--line)}
+.wallet.big .ico{width:34px;height:34px}
+.hangar-body{flex:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:20px;min-height:0}
+.hangar-left,.hangar-right{background:var(--glass);border-radius:30px;box-shadow:inset 0 0 0 2px var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.hangar-left{align-items:center;justify-content:center}
+#hangar-jet{width:100%;max-width:440px;height:auto;aspect-ratio:7/4;filter:drop-shadow(0 0 26px rgba(94,240,255,.45))}
+.hangar-eq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hangar-eq span{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border-radius:999px;padding:6px 14px 4px;font-size:18px}
+.hangar-eq canvas{width:34px;height:34px}
+.htabs{display:flex;gap:8px;justify-content:center}
+.hgrid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;align-content:start;padding:2px}
+.hitem{display:flex;align-items:center;gap:10px;border-radius:22px;padding:10px 12px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.hitem.on{background:rgba(94,240,255,.12);box-shadow:inset 0 0 0 3px var(--cyan)}
+.hico{width:64px;height:64px;flex:none}
+.htxt{flex:1;display:flex;flex-direction:column;gap:2px}
+.htxt b{font-size:20px}
+.htxt span{font-size:15px;color:#c9d3f5;font-weight:500;line-height:1.25}
+.hbuy{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:86px;min-height:52px;border-radius:16px;padding:6px 10px 4px;font-size:19px;font-weight:800;background:rgba(255,255,255,.08);color:#9aa6d8}
+.hbuy .ico{width:22px;height:22px}
+.hbuy svg{width:18px;height:18px}
+.hbuy small{font-size:12px;font-weight:600}
+.hbuy.buy{flex-direction:row;gap:4px;background:linear-gradient(180deg,#fff1b8,#ffc53d);color:#3a2400;box-shadow:0 4px 0 #a8620e}
+.hbuy.use{background:linear-gradient(180deg,#b8fbff,#2aa8ff);color:#06123a;box-shadow:0 4px 0 #1453a8}
+.hbuy.on{color:var(--cyan);background:transparent;font-size:16px}
+.hbuy:not(:disabled):active{transform:translateY(3px)}
+.visit-actions{display:flex;gap:10px}
+.visit-actions .btn.big{flex:1}
+
 </style>
 </head>
 <body>
@@ -254,6 +304,7 @@ body.portrait #rotate{display:flex}
     <button class="icon-btn" id="btn-map-back" aria-label="Pilots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="pilot-chip"><canvas id="map-face" width="120" height="120"></canvas><span id="map-name"></span></div>
     <div class="stats" id="map-stats"></div>
+    <button class="btn gold hangar-btn" id="btn-map-hangar"><img id="hangar-ico" alt=""><span data-t="hangar"></span></button>
     <button class="icon-btn" id="btn-map-settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13.2a7.6 7.6 0 0 0 0-2.4l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2-1.2L14.6 3h-4l-.4 2.6a7.5 7.5 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 2-1.2l2.4 1 2-3.4zM12.6 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></button>
   </header>
   <nav class="uni-tabs" id="uni-tabs"></nav>
@@ -263,6 +314,7 @@ body.portrait #rotate{display:flex}
 
 <section class="screen hud" id="s-hud">
   <button class="icon-btn" id="btn-pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg></button>
+  <div id="weapon-bar"></div>
   <button class="hud-btn fire" id="btn-fire"><span data-t="fire"></span></button>
   <button class="hud-btn missile" id="btn-missile" aria-label="Missile"><img id="missile-img" alt=""><b id="missile-count">5</b></button>
 </section>
@@ -272,6 +324,17 @@ body.portrait #rotate{display:flex}
   <div class="bubble" id="visit-bubble"></div>
   <div class="tap-hint" id="visit-hint"></div>
   <div class="visit-panel" id="visit-panel"></div>
+</section>
+
+<section class="screen" id="s-hangar">
+  <header class="bar">
+    <button class="icon-btn" id="btn-hangar-back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2 data-t="hangar"></h2><span class="wallet big" id="hangar-wallet"></span>
+  </header>
+  <div class="hangar-body">
+    <div class="hangar-left"><canvas id="hangar-jet" width="560" height="320"></canvas><div class="hangar-eq" id="hangar-eq"></div></div>
+    <div class="hangar-right"><nav class="htabs" id="hangar-tabs"></nav><div class="hgrid" id="hangar-grid"></div></div>
+  </div>
 </section>
 
 <section class="screen" id="s-victory"><div id="victory-card"></div></section>
@@ -351,6 +414,19 @@ const STR = {
     easy: 'Easy',
     normal: 'Normal',
     hard: 'Hard',
+    medium: 'Medium',
+    easyDesc: 'Gentle enemies and lots of hearts',
+    mediumDesc: 'A real space battle',
+    hardDesc: 'More enemies, double stars',
+    hangar: 'Hangar',
+    weapons: 'Weapons',
+    upgrades: 'Upgrades',
+    paint: 'Jet paint',
+    use: 'Use',
+    inUse: 'In use',
+    owned: 'Owned',
+    needStars: '{s} more',
+    hangarTip: 'Spend your stars in the Hangar!',
     on: 'On',
     off: 'Off',
     close: 'Close',
@@ -421,6 +497,19 @@ const STR = {
     easy: 'సులభం',
     normal: 'సాధారణం',
     hard: 'కష్టం',
+    medium: 'మధ్యస్థం',
+    easyDesc: 'మెల్లని శత్రువులు, ఎక్కువ హృదయాలు',
+    mediumDesc: 'నిజమైన అంతరిక్ష యుద్ధం',
+    hardDesc: 'ఎక్కువ శత్రువులు, రెట్టింపు నక్షత్రాలు',
+    hangar: 'హ్యాంగర్',
+    weapons: 'ఆయుధాలు',
+    upgrades: 'అప్‌గ్రేడ్లు',
+    paint: 'జెట్ రంగు',
+    use: 'వాడండి',
+    inUse: 'వాడుతున్నారు',
+    owned: 'మీదే',
+    needStars: 'ఇంకా {s} కావాలి',
+    hangarTip: 'మీ నక్షత్రాలను హ్యాంగర్‌లో ఖర్చు చేయండి!',
     on: 'ఆన్',
     off: 'ఆఫ్',
     close: 'మూసివేయి',
@@ -491,6 +580,19 @@ const STR = {
     easy: 'Lätt',
     normal: 'Normal',
     hard: 'Svår',
+    medium: 'Medel',
+    easyDesc: 'Snälla fiender och många hjärtan',
+    mediumDesc: 'En riktig rymdstrid',
+    hardDesc: 'Fler fiender, dubbla stjärnor',
+    hangar: 'Hangar',
+    weapons: 'Vapen',
+    upgrades: 'Uppgraderingar',
+    paint: 'Jetfärg',
+    use: 'Använd',
+    inUse: 'Används',
+    owned: 'Din',
+    needStars: '{s} till',
+    hangarTip: 'Använd dina stjärnor i hangaren!',
     on: 'På',
     off: 'Av',
     close: 'Stäng',
@@ -544,13 +646,22 @@ const UNIVERSES = [
   { id: 'prism',  name: { en: 'Prism Universe',  te: 'ప్రిజం విశ్వం',   sv: 'Prismauniversumet' },
     neb: ['#0b5a55', '#16806a', '#3b2a8e'], monster: '#4ff0d0', enemy: '#c27bff',
     planets: ['lumina', 'verdara', 'zephyra'] },
+  { id: 'const',  name: { en: 'Constellations',  te: 'నక్షత్ర మండల విశ్వం', sv: 'Stjärnbilderna' },
+    neb: ['#0a1a4a', '#1d2a7e', '#2a1050'], monster: '#9fb6ff', enemy: '#ffd23f',
+    planets: ['orion', 'dipper', 'scorpius', 'pleiades'] },
+  { id: 'ocean',  name: { en: 'Ocean Universe',  te: 'సముద్ర విశ్వం',   sv: 'Havsuniversumet' },
+    neb: ['#0a3a6e', '#0b5a7a', '#1d2a7e'], monster: '#3fd0ff', enemy: '#ff7a5a',
+    planets: ['aquaria', 'coralis', 'bubblon'] },
+  { id: 'robot',  name: { en: 'Robot Galaxy',    te: 'రోబో గెలాక్సీ',    sv: 'Robotgalaxen' },
+    neb: ['#2a2a3a', '#3a3a5a', '#1a3a4a'], monster: '#c0c8e0', enemy: '#ff3b5c',
+    planets: ['gearon', 'voltara', 'chromia'] },
   { id: 'end',    name: { en: 'End Universe',    te: 'అంతిమ విశ్వం',   sv: 'Slutuniversumet' },
     neb: ['#3a0014', '#5a0a3e', '#14002a'], monster: '#ff3b5c', enemy: '#ff3b5c',
     planets: ['core'] },
 ];
 const HOME_UNI = { id: 'home', name: { en: 'Way Home', te: 'ఇంటి దారి', sv: 'Vägen hem' },
   neb: ['#0b3a8a', '#2a1a6e', '#0b5a6e', '#5a1470'], monster: '#ff7ad9', enemy: '#ff5a5a', planets: [] };
-const MONSTER_COLORS = ['#6fdc7a', '#ff7ad9', '#4ff0d0', '#ffb02e'];
+const MONSTER_COLORS = ['#6fdc7a', '#ff7ad9', '#4ff0d0', '#ffb02e', '#3fd0ff', '#9fb6ff'];
 
 // look.type picks how the planet is painted (see art.js)
 const PLANETS = {
@@ -653,6 +764,76 @@ const PLANETS = {
             sv: 'Öar svävar i mjuka rosa moln.' },
     look: { type: 'clouds2', c0: '#ffe0f2', c1: '#ff8fc8', c2: '#6e2462' },
     crystal: '#ff9be0', people: '#ffb3e6', gift: { m: 5, heal: 100 }, size: 0.95 },
+  orion: {
+    name: { en: 'Orion', te: 'ఓరియన్', sv: 'Orion' },
+    fact: { en: 'Orion the Hunter. Look for the three bright stars of his belt in a row!',
+            te: 'ఓరియన్ వేటగాడు. అతని నడుము పట్టీలో వరుసగా ఉన్న మూడు ప్రకాశవంతమైన నక్షత్రాలను కనుగొనండి!',
+            sv: 'Orion jägaren. Leta efter de tre klara stjärnorna i rad i hans bälte!' },
+    look: { type: 'starworld', c0: '#9fc2ff', c1: '#28408e', c2: '#070c2e', star: '#d8e8ff' },
+    crystal: '#9fd0ff', people: '#9fc2ff', gift: { m: 4, heal: 80 }, size: 0.95 },
+  dipper: {
+    name: { en: 'Big Dipper', te: 'సప్తర్షి మండలం', sv: 'Karlavagnen' },
+    fact: { en: 'Seven bright stars make the Big Dipper. In India they are called the Saptarishi.',
+            te: 'ఏడు ప్రకాశవంతమైన నక్షత్రాలు ఈ మండలాన్ని తయారు చేస్తాయి. వీటినే సప్తర్షులు అంటారు.',
+            sv: 'Sju klara stjärnor bildar Karlavagnen. I Indien kallas de Saptarishi.' },
+    look: { type: 'starworld', c0: '#ffe08a', c1: '#4a3a8e', c2: '#0e0a2e', star: '#fff3c0' },
+    crystal: '#ffe08a', people: '#ffd66b', gift: { m: 4, heal: 100 }, size: 1.0 },
+  scorpius: {
+    name: { en: 'Scorpius', te: 'వృశ్చికం', sv: 'Skorpionen' },
+    fact: { en: 'Scorpius looks like a scorpion. Its heart is the red star Antares.',
+            te: 'వృశ్చికం తేలు ఆకారంలో ఉంటుంది. దాని గుండె ఎర్రని నక్షత్రం జ్యేష్ఠ (అంటారెస్).',
+            sv: 'Skorpionen ser ut som en skorpion. Dess hjärta är den röda stjärnan Antares.' },
+    look: { type: 'starworld', c0: '#ff9a7a', c1: '#5a1a3a', c2: '#14041a', star: '#ffd8c8' },
+    crystal: '#ff6b5a', people: '#ff9a7a', gift: { m: 4, heal: 80 }, size: 0.95 },
+  pleiades: {
+    name: { en: 'Pleiades', te: 'కృత్తిక', sv: 'Plejaderna' },
+    fact: { en: 'The Seven Sisters: a cluster of young, bright blue stars.',
+            te: 'కృత్తిక: యువ, ప్రకాశవంతమైన నీలి నక్షత్రాల గుంపు.',
+            sv: 'Sju systrarna: en hop av unga, klarblå stjärnor.' },
+    look: { type: 'starworld', c0: '#a8d8ff', c1: '#1d4a9e', c2: '#06123a', star: '#e0f4ff' },
+    crystal: '#7fc8ff', people: '#a8d8ff', gift: { m: 5, heal: 100 }, size: 0.9 },
+  aquaria: {
+    name: { en: 'Aquaria', te: 'ఆక్వేరియా', sv: 'Aquaria' },
+    fact: { en: 'A planet covered by one giant, sparkling ocean.',
+            te: 'ఒకే పెద్ద, మెరిసే సముద్రంతో కప్పబడిన గ్రహం.',
+            sv: 'En planet täckt av ett enda jättestort, glittrande hav.' },
+    look: { type: 'ocean', c0: '#8fe8ff', c1: '#1a7ad8', c2: '#062a66' },
+    crystal: '#5fe0ff', people: '#5fe0ff', gift: { m: 4, heal: 80 }, size: 1.0 },
+  coralis: {
+    name: { en: 'Coralis', te: 'కోరాలిస్', sv: 'Coralis' },
+    fact: { en: 'Rainbow coral reefs glow under the water.',
+            te: 'నీటి కింద ఇంద్రధనుస్సు రంగుల పగడపు దిబ్బలు మెరుస్తాయి.',
+            sv: 'Regnbågsfärgade korallrev lyser under vattnet.' },
+    look: { type: 'coral', c0: '#7ff0e0', c1: '#1a8a9e', c2: '#06303a' },
+    crystal: '#ff8fb0', people: '#ff9fc0', gift: { m: 4, heal: 100 }, size: 0.9 },
+  bubblon: {
+    name: { en: 'Bubblon', te: 'బబ్లాన్', sv: 'Bubblon' },
+    fact: { en: 'Giant bubbles float up into the sky here.',
+            te: 'ఇక్కడ పెద్ద పెద్ద బుడగలు ఆకాశంలోకి తేలుతాయి.',
+            sv: 'Här svävar jättelika bubblor upp mot himlen.' },
+    look: { type: 'bubble', c0: '#e0d8ff', c1: '#7a8ae8', c2: '#262a6e' },
+    crystal: '#c8b8ff', people: '#d0c8ff', gift: { m: 5, heal: 80 }, size: 0.95 },
+  gearon: {
+    name: { en: 'Gearon', te: 'గియరాన్', sv: 'Gearon' },
+    fact: { en: 'Giant gears turn to keep this planet spinning.',
+            te: 'ఈ గ్రహం తిరుగుతూ ఉండటానికి పెద్ద గేర్లు తిరుగుతాయి.',
+            sv: 'Jättelika kugghjul snurrar så att planeten snurrar.' },
+    look: { type: 'gears', c0: '#f0d8a8', c1: '#a07a4a', c2: '#3a2a1a' },
+    crystal: '#ffc06b', people: '#ffc06b', gift: { m: 5, heal: 80 }, size: 1.05 },
+  voltara: {
+    name: { en: 'Voltara', te: 'వోల్టారా', sv: 'Voltara' },
+    fact: { en: 'Electric rivers zap across glowing circuits.',
+            te: 'మెరిసే సర్క్యూట్ల మీదుగా విద్యుత్ నదులు ప్రవహిస్తాయి.',
+            sv: 'Elektriska floder blixtrar över lysande kretsar.' },
+    look: { type: 'circuit', c0: '#5aa86a', c1: '#14402a', c2: '#04140a' },
+    crystal: '#7dff6b', people: '#a6ff6b', gift: { m: 5, heal: 100 }, size: 0.95 },
+  chromia: {
+    name: { en: 'Chromia', te: 'క్రోమియా', sv: 'Chromia' },
+    fact: { en: 'A shiny silver planet, polished like a mirror.',
+            te: 'అద్దంలా మెరిసే వెండి గ్రహం.',
+            sv: 'En blank silverplanet, polerad som en spegel.' },
+    look: { type: 'metal', c0: '#ffffff', c1: '#a8b4cc', c2: '#3a4258' },
+    crystal: '#e0e8ff', people: '#c9d2e6', gift: { m: 6, heal: 100 }, size: 1.0 },
   core: {
     name: { en: 'Crystal Core', te: 'స్ఫటిక కేంద్రం', sv: 'Kristallkärnan' },
     fact: { en: 'The last crystal is here, guarded by monsters!',
@@ -662,10 +843,21 @@ const PLANETS = {
     crystal: 'rainbow', people: '#ffffff', gift: { m: 6, heal: 100 }, size: 1.2 },
 };
 
-// The mission route: 14 crystals, then the flight home
-const ROUTE = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune',
-  'glimmora', 'frostia', 'pyronix', 'lumina', 'verdara', 'zephyra', 'core', 'earth'];
-const TOTAL_CRYSTALS = 14;
+// The mission route: one crystal per stop, then the flight home
+const ROUTE = UNIVERSES.flatMap(u => u.planets).concat(['earth']);
+const TOTAL_CRYSTALS = ROUTE.length - 1;
+
+// Real constellation shapes (x, y, size), drawn on star worlds and in the sky
+const STAR_PATTERNS = {
+  orion: { stars: [[-0.45, -0.5, 1.4], [0.35, -0.45, 1], [-0.02, -0.78, 0.7], [-0.18, 0.02, 1], [0, -0.02, 1], [0.18, -0.06, 1], [-0.38, 0.55, 0.9], [0.42, 0.5, 1.4]],
+    lines: [[0, 2], [1, 2], [0, 3], [1, 5], [3, 4], [4, 5], [3, 6], [5, 7]], red: 0 },
+  dipper: { stars: [[-0.78, 0.32, 1], [-0.48, 0.14, 1], [-0.18, 0.04, 1], [0.08, 0.1, 1], [0.14, 0.45, 1], [0.62, 0.4, 1], [0.6, 0.04, 1]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]] },
+  scorpius: { stars: [[-0.78, -0.62, 0.8], [-0.58, -0.78, 0.8], [-0.55, -0.45, 0.9], [-0.36, -0.3, 0.9], [-0.2, -0.14, 1.6], [-0.05, 0.06, 0.9], [0.08, 0.26, 0.9], [0.18, 0.46, 0.9], [0.34, 0.58, 0.9], [0.54, 0.54, 0.9], [0.66, 0.34, 0.9], [0.56, 0.16, 1]],
+    lines: [[0, 2], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11]], red: 4 },
+  pleiades: { stars: [[-0.22, -0.2, 1.2], [0.05, -0.32, 1], [0.28, -0.1, 1.3], [0.1, 0.06, 1], [-0.15, 0.12, 0.9], [0.32, 0.22, 0.9], [-0.04, 0.32, 0.8]],
+    lines: [], haze: true },
+};
 
 function uniOf(pid) {
   for (const u of UNIVERSES) if (u.planets.includes(pid)) return u;
@@ -678,11 +870,67 @@ function crystalColor(pid, t) {
 
 // Difficulty knobs
 const DIFF = {
-  easy:   { spawn: 0.72, dmg: 0.55, eb: 0.75, hp: 0.75, shoot: 1.45 },
-  normal: { spawn: 1.0,  dmg: 0.85,  eb: 1.0,  hp: 1.0,  shoot: 1.0 },
-  hard:   { spawn: 1.3,  dmg: 1.35, eb: 1.2,  hp: 1.3,  shoot: 0.8 },
+  easy:   { spawn: 0.72, dmg: 0.55, eb: 0.75, hp: 0.75, shoot: 1.45, starVal: 1 },
+  medium: { spawn: 1.0,  dmg: 0.85, eb: 1.0,  hp: 1.0,  shoot: 1.0,  starVal: 1 },
+  hard:   { spawn: 1.35, dmg: 1.25, eb: 1.2,  hp: 1.35, shoot: 0.75, starVal: 2 },
 };
-const COST_MISSILES = 8, COST_REPAIR = 10, MAX_MISSILES = 15, START_MISSILES = 5;
+const DIFF_IDS = ['easy', 'medium', 'hard'];
+const COST_MISSILES = 8, COST_REPAIR = 10, START_MISSILES = 5;
+
+// ---- Hangar: things to buy with stars ----
+const WEAPONS = [
+  { id: 'blaster', cost: 0,
+    name: { en: 'Blaster', te: 'బ్లాస్టర్', sv: 'Blaster' },
+    desc: { en: 'Fast bullets that never run out.', te: 'ఎప్పటికీ అయిపోని వేగవంతమైన బుల్లెట్లు.', sv: 'Snabba skott som aldrig tar slut.' } },
+  { id: 'triple', cost: 35,
+    name: { en: 'Triple Shot', te: 'ట్రిపుల్ షాట్', sv: 'Trippelskott' },
+    desc: { en: 'Fires three bullets at once.', te: 'ఒకేసారి మూడు బుల్లెట్లు కాలుస్తుంది.', sv: 'Skjuter tre skott på en gång.' } },
+  { id: 'flame', cost: 60,
+    name: { en: 'Flame Thrower', te: 'మంటల తుపాకి', sv: 'Eldkastare' },
+    desc: { en: 'A blast of fire that melts enemies up close and burns their shots.', te: 'దగ్గరగా ఉన్న శత్రువులను కరిగించి, వాటి తూటాలను కాల్చేసే మంటల జ్వాల.', sv: 'En eldstråle som smälter fiender på nära håll och bränner deras skott.' } },
+  { id: 'laser', cost: 90,
+    name: { en: 'Laser Beam', te: 'లేజర్ కిరణం', sv: 'Laserstråle' },
+    desc: { en: 'A long beam that cuts through everything in a line.', te: 'వరుసలో ఉన్న అన్నిటినీ చీల్చే పొడవైన కిరణం.', sv: 'En lång stråle som skär genom allt i en rad.' } },
+];
+const UPGRADES = [
+  { id: 'armor1', cost: 40,
+    name: { en: 'Armor I', te: 'కవచం I', sv: 'Pansar I' },
+    desc: { en: '+25 max health.', te: '+25 గరిష్ఠ ఆరోగ్యం.', sv: '+25 max hälsa.' } },
+  { id: 'armor2', cost: 80, needs: 'armor1',
+    name: { en: 'Armor II', te: 'కవచం II', sv: 'Pansar II' },
+    desc: { en: '+25 more max health.', te: 'మరో +25 గరిష్ఠ ఆరోగ్యం.', sv: '+25 till max hälsa.' } },
+  { id: 'magnet', cost: 30,
+    name: { en: 'Star Magnet', te: 'నక్షత్ర అయస్కాంతం', sv: 'Stjärnmagnet' },
+    desc: { en: 'Pulls in stars and pickups from far away.', te: 'దూరం నుండే నక్షత్రాలను, వస్తువులను లాగుతుంది.', sv: 'Drar till sig stjärnor och saker på långt håll.' } },
+  { id: 'rack', cost: 35,
+    name: { en: 'Missile Rack', te: 'క్షిపణి రాక్', sv: 'Missilställ' },
+    desc: { en: 'Carry up to 25 missiles.', te: '25 క్షిపణుల వరకు మోయగలదు.', sv: 'Bär upp till 25 missiler.' } },
+];
+const PAINTS = [
+  { id: 'suit', cost: 0, name: { en: 'Suit color', te: 'సూట్ రంగు', sv: 'Dräktfärg' } },
+  { id: 'chrome', cost: 20, name: { en: 'Chrome', te: 'క్రోమ్', sv: 'Krom' }, main: '#aab7d6', hull: ['#ffffff', '#c9d2e6', '#5d6886'] },
+  { id: 'fire', cost: 20, name: { en: 'Fire', te: 'అగ్ని', sv: 'Eld' }, main: '#ff4d1a', hull: ['#ffe8cc', '#ff9a4a', '#a3201a'], deco: 'flames' },
+  { id: 'ice', cost: 20, name: { en: 'Ice', te: 'మంచు', sv: 'Is' }, main: '#5fd8ff', hull: ['#ffffff', '#d4f6ff', '#5aaed8'], deco: 'frost' },
+  { id: 'gold', cost: 25, name: { en: 'Gold', te: 'బంగారం', sv: 'Guld' }, main: '#ffc93d', hull: ['#fff6cf', '#f5c542', '#9a6a12'] },
+  { id: 'galaxy', cost: 30, name: { en: 'Galaxy', te: 'గెలాక్సీ', sv: 'Galax' }, main: '#9b6bff', hull: ['#5a3aae', '#2a1a6e', '#0a0828'], deco: 'stars' },
+  { id: 'rainbow', cost: 50, name: { en: 'Rainbow', te: 'ఇంద్రధనుస్సు', sv: 'Regnbåge' }, main: 'rainbow', hull: ['#ffffff', '#d4dcef', '#7d8ab0'] },
+];
+const SHOP_ITEMS = Object.fromEntries([...WEAPONS, ...UPGRADES, ...PAINTS].map(i => [i.id, i]));
+function owns(P, id) { return !!P && Array.isArray(P.owned) && P.owned.includes(id); }
+function maxHpOf(P) { return 100 + (owns(P, 'armor1') ? 25 : 0) + (owns(P, 'armor2') ? 25 : 0); }
+function maxMsOf(P) { return owns(P, 'rack') ? 25 : 15; }
+function magnetOf(P) { return owns(P, 'magnet') ? 320 : 150; }
+function pDiff(P) { return DIFF[(P && P.diff) || 'easy'] || DIFF.easy; }
+// Brings pilots saved by older versions of the game up to date
+function fixPilot(P, oldDiff) {
+  if (!Array.isArray(P.owned)) P.owned = ['blaster', 'suit'];
+  for (const id of ['blaster', 'suit']) if (!P.owned.includes(id)) P.owned.push(id);
+  if (!P.weapon || !P.owned.includes(P.weapon)) P.weapon = 'blaster';
+  if (!P.paint || !P.owned.includes(P.paint)) P.paint = 'suit';
+  if (!DIFF[P.diff]) P.diff = oldDiff === 'normal' ? 'medium' : DIFF[oldDiff] ? oldDiff : 'easy';
+  if (typeof P.stars !== 'number') P.stars = 0;
+  P.progress = Math.max(0, Math.min(ROUTE.length, P.progress | 0));
+}
 
 // Saved game (pilots + settings). Stored on the iPad itself.
 const DEFAULT_SETTINGS = { lang: 'en', sound: true, music: true, autofire: true, diff: 'easy' };
@@ -838,6 +1086,43 @@ function drawBolt(ctx, cx, cy, s) {
   ctx.fill(); ctx.stroke(); ctx.restore();
 }
 
+// ---------- hangar item icons ----------
+function bulletIcon(x, cx, cy, s, col) {
+  drawGlow(x, cx, cy, s * 1.1, col || '#5ef0ff', 0.8);
+  x.fillStyle = '#e8feff'; rrect(x, cx - s * 0.55, cy - s * 0.16, s * 1.1, s * 0.32, s * 0.16); x.fill();
+}
+function drawItemIcon(x, id, cx, cy, s, color) {
+  x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
+  switch (id) {
+    case 'blaster': bulletIcon(x, cx, cy, s * 0.9); break;
+    case 'triple': for (const a of [-0.38, 0, 0.38]) { x.save(); x.translate(cx - s * 0.35, cy); x.rotate(a); bulletIcon(x, s * 0.55, 0, s * 0.62); x.restore(); } break;
+    case 'flame': {
+      drawGlow(x, cx, cy, s * 1.2, '#ff8a3d', 0.7);
+      const fl = (k, c) => { x.fillStyle = c; x.beginPath(); x.moveTo(cx + s * k, cy); x.quadraticCurveTo(cx + s * 0.1 * k, cy - s * 0.75 * k, cx - s * 0.6 * k, cy - s * 0.35 * k); x.quadraticCurveTo(cx - s * 0.95 * k, cy, cx - s * 0.6 * k, cy + s * 0.35 * k); x.quadraticCurveTo(cx + s * 0.1 * k, cy + s * 0.75 * k, cx + s * k, cy); x.fill(); };
+      fl(1, '#ff4d1a'); fl(0.7, '#ffa24a'); fl(0.42, '#fff1b0'); break;
+    }
+    case 'laser':
+      drawGlow(x, cx, cy, s * 1.1, '#ff6ad5', 0.8);
+      x.fillStyle = 'rgba(255,106,213,0.5)'; x.fillRect(cx - s * 0.6, cy - s * 0.22, s * 1.6, s * 0.44);
+      x.fillStyle = '#ffd1f2'; x.fillRect(cx - s * 0.6, cy - s * 0.08, s * 1.6, s * 0.16);
+      x.fillStyle = '#5d6886'; circle(x, cx - s * 0.7, cy, s * 0.32); x.fillStyle = '#ff6ad5'; circle(x, cx - s * 0.7, cy, s * 0.16); break;
+    case 'armor1': case 'armor2':
+      drawShieldIcon(x, cx, cy, s * 0.85);
+      if (id === 'armor2') drawStar(x, cx + s * 0.62, cy - s * 0.62, s * 0.3, '#ffd23f'); break;
+    case 'magnet': {
+      const r = s * 0.5; x.lineWidth = s * 0.34; x.strokeStyle = '#ff4d4d';
+      x.beginPath(); x.moveTo(cx - r, cy - s * 0.55); x.lineTo(cx - r, cy); x.arc(cx, cy, r, Math.PI, 0, true); x.lineTo(cx + r, cy - s * 0.55); x.stroke();
+      x.fillStyle = '#dfe6f5'; x.fillRect(cx - r - s * 0.17, cy - s * 0.85, s * 0.34, s * 0.3); x.fillRect(cx + r - s * 0.17, cy - s * 0.85, s * 0.34, s * 0.3);
+      drawSparkle(x, cx, cy - s * 0.35, s * 0.25, '#ffd66b'); break;
+    }
+    case 'rack': drawRocket(x, cx, cy - s * 0.45, s * 0.5, 0); drawRocket(x, cx + s * 0.15, cy, s * 0.5, 0); drawRocket(x, cx, cy + s * 0.45, s * 0.5, 0); break;
+    default: { // a paint job: show a little jet in that paint
+      const j = jetSprite(color || '#35c8ff', id); x.drawImage(j, cx - s * 1.1, cy - s * 0.65, s * 2.2, s * 1.3);
+    }
+  }
+  x.restore();
+}
+
 // ---------- planets ----------
 const _planets = {};
 function planetSprite(id, hi) {
@@ -880,6 +1165,27 @@ function crack(x, cx, cy, R, r, len) {
   x.beginPath(); x.moveTo(px, py);
   for (let k = 0; k < len; k++) { a += (r() - 0.5) * 1.4; px += Math.cos(a) * R * 0.07; py += Math.sin(a) * R * 0.07; x.lineTo(px, py); }
   x.stroke();
+}
+function drawConstellation(ctx, id, cx, cy, R, color, alpha, t) {
+  const pat = STAR_PATTERNS[id]; if (!pat) return;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  if (pat.haze) drawGlow(ctx, cx + R * 0.05, cy, R * 0.75, '#7fb8ff', 0.55);
+  ctx.strokeStyle = rgba(color, 0.55); ctx.lineWidth = Math.max(1, R * 0.012); ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (const [a, b] of pat.lines) { const A = pat.stars[a], B = pat.stars[b]; ctx.moveTo(cx + A[0] * R, cy + A[1] * R); ctx.lineTo(cx + B[0] * R, cy + B[1] * R); }
+  ctx.stroke();
+  pat.stars.forEach(([sx, sy, sz], i) => {
+    const col = i === pat.red ? '#ff7a5a' : color, tw = 0.85 + 0.15 * Math.sin((t || 0) * 3 + i);
+    drawGlow(ctx, cx + sx * R, cy + sy * R, R * 0.09 * sz * tw, col, 0.95);
+    ctx.fillStyle = '#ffffff'; circle(ctx, cx + sx * R, cy + sy * R, Math.max(0.8, R * 0.014 * sz));
+  });
+  ctx.restore();
+}
+function gear(x, cx, cy, rad, col, hub, rot) {
+  x.save(); x.translate(cx, cy); x.rotate(rot); x.fillStyle = col; x.beginPath();
+  const n = 10, st = TAU / (n * 2);
+  for (let i = 0; i < n * 2; i++) { const rr = i % 2 ? rad * 0.78 : rad; x.lineTo(Math.cos(i * st) * rr, Math.sin(i * st) * rr); x.lineTo(Math.cos((i + 1) * st) * rr, Math.sin((i + 1) * st) * rr); }
+  x.closePath(); x.fill(); x.fillStyle = hub; circle(x, 0, 0, rad * 0.32); x.restore();
 }
 function paintPlanet(x, id, cx, cy, R) {
   const L = PLANETS[id].look, r = rng(hashStr(id));
@@ -983,6 +1289,61 @@ function paintPlanet(x, id, cx, cy, R) {
         x.fillStyle = i % 3 ? 'rgba(255,255,255,0.55)' : 'rgba(255,190,230,0.6)';
         circle(x, px, py, s); circle(x, px + s * 0.9, py + s * 0.2, s * 0.8); circle(x, px - s * 0.9, py + s * 0.25, s * 0.7);
       }
+      break;
+    case 'starworld':
+      for (let i = 0; i < 5; i++) { x.fillStyle = rgba(L.c0, 0.12); smoothBlob(x, cx + (r() - 0.5) * R * 1.4, cy + (r() - 0.5) * R * 1.4, R * (0.2 + r() * 0.3), r); }
+      for (let i = 0; i < 140; i++) { const a = r() * TAU, d = Math.sqrt(r()) * R; x.fillStyle = `rgba(255,255,255,${0.2 + r() * 0.6})`; circle(x, cx + Math.cos(a) * d, cy + Math.sin(a) * d, R * (0.003 + r() * 0.006)); }
+      drawConstellation(x, id, cx, cy, R * 0.9, L.star, 1, 0);
+      break;
+    case 'ocean':
+      for (let i = 0; i < 6; i++) { x.fillStyle = rgba(shade(L.c1, -0.3), 0.35); smoothBlob(x, cx + (r() - 0.5) * R * 1.6, cy + (r() - 0.5) * R * 1.6, R * (0.15 + r() * 0.25), r); }
+      x.lineCap = 'round';
+      for (let i = 0; i < 34; i++) { const px = cx + (r() - 0.5) * R * 1.9, py = cy + (r() - 0.5) * R * 1.9, w = R * (0.06 + r() * 0.12); x.strokeStyle = `rgba(255,255,255,${0.25 + r() * 0.35})`; x.lineWidth = R * 0.012; x.beginPath(); x.arc(px, py, w, Math.PI * 1.15, Math.PI * 1.85); x.stroke(); }
+      for (let i = 0; i < 3; i++) { const px = cx + (r() - 0.5) * R * 1.2, py = cy + (r() - 0.5) * R * 1.2; x.fillStyle = '#f0dc9a'; smoothBlob(x, px, py, R * 0.07, r); x.fillStyle = '#3fae55'; smoothBlob(x, px, py - R * 0.01, R * 0.04, r); }
+      for (let i = 0; i < 22; i++) drawSparkle(x, cx + (r() - 0.5) * R * 1.6, cy + (r() - 0.5) * R * 1.6, R * 0.022, 'rgba(255,255,255,0.85)');
+      break;
+    case 'coral':
+      for (let i = 0; i < 10; i++) { x.fillStyle = rgba('#0a4a5a', 0.4); smoothBlob(x, cx + (r() - 0.5) * R * 1.6, cy + (r() - 0.5) * R * 1.6, R * (0.12 + r() * 0.2), r); }
+      x.lineCap = 'round';
+      for (let i = 0; i < 36; i++) {
+        const a = r() * TAU, d = Math.sqrt(r()) * R * 0.9, px = cx + Math.cos(a) * d, py = cy + Math.sin(a) * d, sz = R * (0.03 + r() * 0.05);
+        x.strokeStyle = ['#ff6f9a', '#ffa24a', '#c27bff', '#ffe14a', '#ff4f7a'][i % 5]; x.lineWidth = sz * 0.32;
+        for (let k = 0; k < 4; k++) { const an = -Math.PI / 2 + (k - 1.5) * 0.5; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(an) * sz * 0.6, py + Math.sin(an) * sz * 0.6 - sz * 0.3, px + Math.cos(an) * sz, py + Math.sin(an) * sz); x.stroke(); }
+      }
+      x.strokeStyle = 'rgba(255,255,255,0.6)'; x.lineWidth = R * 0.006;
+      for (let i = 0; i < 16; i++) { x.beginPath(); x.arc(cx + (r() - 0.5) * R * 1.6, cy + (r() - 0.5) * R * 1.6, R * (0.01 + r() * 0.02), 0, TAU); x.stroke(); }
+      break;
+    case 'bubble':
+      for (let i = 0; i < 30; i++) {
+        const px = cx + (r() - 0.5) * R * 1.9, py = cy + (r() - 0.5) * R * 1.9, br = R * (0.04 + r() * 0.12);
+        const g2 = x.createRadialGradient(px - br * 0.3, py - br * 0.3, br * 0.1, px, py, br);
+        g2.addColorStop(0, 'rgba(255,255,255,0.05)'); g2.addColorStop(0.8, 'rgba(255,255,255,0.12)'); g2.addColorStop(1, 'rgba(255,255,255,0.55)');
+        x.fillStyle = g2; circle(x, px, py, br);
+        x.fillStyle = 'rgba(255,255,255,0.8)'; ellipse(x, px - br * 0.4, py - br * 0.45, br * 0.22, br * 0.12, -0.6);
+        x.strokeStyle = rgba(hslHex(r() * 360, 80, 80), 0.55); x.lineWidth = br * 0.07; x.beginPath(); x.arc(px, py, br * 0.93, 0.2, 1.5); x.stroke();
+      }
+      break;
+    case 'gears':
+      for (let i = 0; i < 15; i++) gear(x, cx + (r() - 0.5) * R * 1.7, cy + (r() - 0.5) * R * 1.7, R * (0.08 + r() * 0.16),
+        i % 2 ? rgba(shade(L.c1, -0.35), 0.8) : rgba(L.c0, 0.5), i % 2 ? rgba(L.c0, 0.5) : rgba(shade(L.c1, -0.4), 0.8), r() * TAU);
+      break;
+    case 'circuit':
+      for (let i = 0; i < 8; i++) { x.fillStyle = 'rgba(10,30,20,0.85)'; const w = R * (0.08 + r() * 0.1), px = cx + (r() - 0.5) * R * 1.5, py = cy + (r() - 0.5) * R * 1.5; x.fillRect(px - w / 2, py - w / 2, w, w); x.fillStyle = '#c9d2e6'; for (let k = 0; k < 4; k++) { x.fillRect(px - w / 2 - R * 0.015, py - w / 2 + k * w / 4 + w / 12, R * 0.015, R * 0.008); x.fillRect(px + w / 2, py - w / 2 + k * w / 4 + w / 12, R * 0.015, R * 0.008); } }
+      x.lineCap = 'round'; x.lineJoin = 'round'; x.shadowColor = '#7dff6b'; x.shadowBlur = R * 0.03;
+      for (let i = 0; i < 28; i++) {
+        let px = cx + (r() - 0.5) * R * 1.8, py = cy + (r() - 0.5) * R * 1.8;
+        x.strokeStyle = i % 3 ? 'rgba(125,255,107,0.8)' : 'rgba(95,240,255,0.8)'; x.lineWidth = R * 0.012; x.beginPath(); x.moveTo(px, py);
+        for (let k = 0; k < 4; k++) { if (k % 2 === 0) px += (r() - 0.5) * R * 0.5; else py += (r() - 0.5) * R * 0.5; x.lineTo(px, py); }
+        x.stroke(); x.fillStyle = '#e0ffd8'; circle(x, px, py, R * 0.018);
+      }
+      x.shadowBlur = 0;
+      break;
+    case 'metal':
+      x.strokeStyle = 'rgba(40,50,75,0.35)'; x.lineWidth = R * 0.01;
+      for (let k = -3; k <= 3; k++) { const yy = k * 0.27, rx = R * Math.sqrt(Math.max(0, 1 - yy * yy)); x.beginPath(); x.ellipse(cx, cy + yy * R, Math.max(1, rx), R * 0.05, 0, 0, TAU); x.stroke(); }
+      for (let k = 1; k <= 3; k++) { x.beginPath(); x.ellipse(cx, cy, R * Math.sin(k * 0.42), R, 0, 0, TAU); x.stroke(); }
+      for (let i = 0; i < 40; i++) { const a = r() * TAU, d = Math.sqrt(r()) * R; x.fillStyle = 'rgba(60,70,95,0.5)'; circle(x, cx + Math.cos(a) * d, cy + Math.sin(a) * d, R * 0.008); }
+      x.fillStyle = 'rgba(255,255,255,0.35)'; ellipse(x, cx - R * 0.25, cy - R * 0.35, R * 0.6, R * 0.12, -0.5);
       break;
     case 'core':
       x.lineCap = 'round'; x.shadowColor = '#ff2d6a'; x.shadowBlur = R * 0.05; x.strokeStyle = '#ff4f7a'; x.lineWidth = R * 0.018;
@@ -1124,24 +1485,37 @@ function drawHead(x, id, ch, cx, cy, R) {
 
 // ---------- jets ----------
 const _jets = {};
-function jetSprite(color) {
-  if (_jets[color]) return _jets[color];
+const RAINBOW = ['#ff4d4d', '#ff9f2e', '#ffd23f', '#3ddc84', '#35c8ff', '#9b6bff'];
+// color = the pilot's suit color; paintId = a paint job bought in the Hangar ('suit' = use the suit color)
+function jetSprite(color, paintId) {
+  const paint = paintId && paintId !== 'suit' && SHOP_ITEMS[paintId] && SHOP_ITEMS[paintId].main ? SHOP_ITEMS[paintId] : null;
+  const key = color + '|' + (paint ? paint.id : 'suit');
+  if (_jets[key]) return _jets[key];
   const S = 2, c = makeCanvas(120 * S, 70 * S), x = c.getContext('2d');
   x.scale(S, S); x.translate(60, 35); x.lineJoin = 'round';
-  x.fillStyle = shade(color, -0.25); poly(x, [[-30, -8], [-42, -30], [-30, -30], [-8, -8]]);
-  const g = x.createLinearGradient(0, -14, 0, 14); g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, '#d4dcef'); g.addColorStop(1, '#7d8ab0');
+  const main = paint ? paint.main : color, hull = paint ? paint.hull : ['#ffffff', '#d4dcef', '#7d8ab0'];
+  const rb = (x0, x1) => { const g = x.createLinearGradient(x0, 0, x1, 0); RAINBOW.forEach((cc, i) => g.addColorStop(i / (RAINBOW.length - 1), cc)); return g; };
+  const solid = main !== 'rainbow';
+  x.fillStyle = solid ? shade(main, -0.25) : rb(-42, -8); poly(x, [[-30, -8], [-42, -30], [-30, -30], [-8, -8]]);
+  const g = x.createLinearGradient(0, -14, 0, 14); g.addColorStop(0, hull[0]); g.addColorStop(0.5, hull[1]); g.addColorStop(1, hull[2]);
   x.fillStyle = g; x.beginPath(); x.moveTo(52, 2); x.quadraticCurveTo(38, -12, 8, -13); x.lineTo(-36, -11); x.lineTo(-46, -8); x.lineTo(-46, 10); x.lineTo(-36, 12);
   x.lineTo(10, 12); x.quadraticCurveTo(40, 10, 52, 2); x.fill(); x.strokeStyle = 'rgba(20,30,70,0.7)'; x.lineWidth = 1.2; x.stroke();
-  x.fillStyle = color; poly(x, [[-36, 1], [30, 1], [22, 6], [-36, 6]]);
-  x.fillStyle = shade(color, 0.3); poly(x, [[30, 1], [44, 1], [40, 3], [22, 6]]);
+  if (paint && paint.deco === 'stars') { const r = rng(7); for (let i = 0; i < 22; i++) { x.fillStyle = `rgba(255,255,255,${0.5 + r() * 0.5})`; circle(x, -40 + r() * 86, -10 + r() * 20, 0.5 + r() * 0.9); } }
+  x.fillStyle = solid ? main : rb(-36, 30); poly(x, [[-36, 1], [30, 1], [22, 6], [-36, 6]]);
+  x.fillStyle = solid ? shade(main, 0.3) : '#ffffff'; poly(x, [[30, 1], [44, 1], [40, 3], [22, 6]]);
+  if (paint && paint.deco === 'flames') {
+    x.fillStyle = '#ffd23f'; poly(x, [[46, 4], [26, 0], [32, 6], [14, 4], [24, 10], [6, 9], [20, 12], [40, 9]]);
+    x.fillStyle = '#ff6a1a'; poly(x, [[46, 5], [30, 3], [34, 7], [20, 7], [30, 10], [42, 8]]);
+  }
   const cg = x.createLinearGradient(6, -18, 34, -2); cg.addColorStop(0, '#d8fbff'); cg.addColorStop(0.5, '#35b4e8'); cg.addColorStop(1, '#0b3a6a');
   x.fillStyle = cg; x.beginPath(); x.moveTo(2, -11); x.quadraticCurveTo(20, -24, 38, -6); x.quadraticCurveTo(22, -4, 2, -5); x.closePath(); x.fill();
   x.strokeStyle = 'rgba(255,255,255,0.8)'; x.lineWidth = 1.4; x.beginPath(); x.moveTo(8, -11); x.quadraticCurveTo(18, -18, 27, -14); x.stroke();
-  x.fillStyle = color; poly(x, [[-20, 8], [6, 8], [-14, 31], [-30, 31]]);
-  x.fillStyle = shade(color, -0.35); poly(x, [[-30, 31], [-14, 31], [-16, 34], [-32, 34]]);
+  x.fillStyle = solid ? main : rb(-30, 6); poly(x, [[-20, 8], [6, 8], [-14, 31], [-30, 31]]);
+  x.fillStyle = solid ? shade(main, -0.35) : '#9b6bff'; poly(x, [[-30, 31], [-14, 31], [-16, 34], [-32, 34]]);
   x.fillStyle = '#3a4466'; x.fillRect(-50, -9, 6, 18); x.fillStyle = '#8892b5'; x.fillRect(-50, -9, 2, 18);
+  if (paint && paint.deco === 'frost') for (const [fx, fy, fr] of [[-30, -5, 3], [-8, -8, 2.4], [14, 8, 2.6], [-22, 18, 2.4], [-40, 3, 2]]) drawSparkle(x, fx, fy, fr, '#ffffff');
   drawCrystal(x, -12, 20, 3.4, '#bff6ff', 0, false);
-  return (_jets[color] = c);
+  return (_jets[key] = c);
 }
 const _ejets = {};
 function enemyJetSprite(color) {
@@ -1373,13 +1747,16 @@ const Sfx = {
   },
   play(n) {
     const c = this.ctx; if (!c || !settings.sound) return;
-    const now = c.currentTime, lim = { shoot: 0.09, boom: 0.06, hit: 0.05, star: 0.04 }[n] || 0;
+    const now = c.currentTime, lim = { shoot: 0.09, boom: 0.06, hit: 0.05, star: 0.04, flame: 0.11, laser: 0.13 }[n] || 0;
     if (lim && this.last[n] && now - this.last[n] < lim) return;
     this.last[n] = now;
     const arp = (notes, gap, dur, type, vol) => notes.forEach((f, i) => this.tone(f, f, dur, type, vol, i * gap));
     switch (n) {
       case 'shoot': this.tone(1150, 560, 0.06, 'square', 0.018); break;
       case 'hit': this.tone(330, 190, 0.05, 'square', 0.03); break;
+      case 'flame': this.noise(0.16, 0.06, 1500); break;
+      case 'laser': this.tone(660, 640, 0.14, 'sawtooth', 0.012); this.tone(1320, 1300, 0.14, 'sine', 0.01); break;
+      case 'upgrade': arp([523, 784, 1047, 1568], 0.07, 0.25, 'triangle', 0.08); break;
       case 'missile': this.noise(0.45, 0.12, 2600); this.tone(160, 720, 0.4, 'sawtooth', 0.035); break;
       case 'boom': this.noise(0.45, 0.2, 1000); this.tone(150, 40, 0.35, 'sine', 0.16); break;
       case 'bigboom': this.noise(1.6, 0.35, 800); this.tone(100, 28, 1.3, 'sine', 0.3); break;
@@ -1453,9 +1830,13 @@ function startFlight(idx, retry) {
     boss: null, bossWarned: false, bossAt: 0, acc: { rock: 0, jet: 0, mon: 0 }, helpT: 9,
     banner: null, shake: 0, deadT: 0, downShown: false, hint: idx < 2 ? 8 : 0, tipShown: false,
   });
-  const hp = retry ? 100 : Math.max(35, P.hp), ms = retry ? Math.max(START_MISSILES, P.missiles) : P.missiles;
-  F.p = { x: 170, y: G.H / 2, tx: 170, ty: G.H / 2, r: 22, hp, maxHp: 100, ms, inv: 1.5, fireCd: 0, msCd: 0, power: 0, shield: 0, dead: false, tilt: 0 };
-  F.jet = jetSprite(P.color);
+  F.D = pDiff(P); F.L = Math.min(idx, 16); F.flameOn = false; F.laserOn = false;
+  const maxHp = maxHpOf(P), maxMs = maxMsOf(P);
+  const hp = retry ? maxHp : Math.max(35, Math.min(maxHp, P.hp));
+  const ms = Math.min(maxMs, retry ? Math.max(START_MISSILES, P.missiles) : P.missiles);
+  F.p = { x: 170, y: G.H / 2, tx: 170, ty: G.H / 2, r: 22, hp, maxHp, ms, maxMs, magnet: magnetOf(P), weapon: owns(P, P.weapon) ? P.weapon : 'blaster',
+    inv: 1.5, fireCd: 0, msCd: 0, power: 0, shield: 0, dead: false, tilt: 0 };
+  F.jet = jetSprite(P.color, P.paint);
   BG.setUniverse(uni);
   const prevUni = idx > 0 && ROUTE[idx - 1] !== 'earth' ? uniOf(ROUTE[idx - 1]) : null;
   if (isHome) setBanner(T('flyHome'), 3);
@@ -1483,22 +1864,22 @@ function explosion(x, y, r, color, list) {
 
 // ---------------- spawning ----------------
 function spawnRock() {
-  const D = DIFF[settings.diff], big = Math.random() < 0.35, r = big ? rand(32, 44) : rand(16, 26), junk = Math.random() < 0.22;
+  const D = F.D, big = Math.random() < 0.35, r = big ? rand(32, 44) : rand(16, 26), junk = Math.random() < 0.22;
   F.enemies.push({ type: 'rock', junk, spr: junk ? junkSprite(randi(3)) : rockSprite(randi(6)), x: G.W + r + 10, y: rand(50, G.H - 50),
-    vx: -rand(130, 230) * (1 + F.idx * 0.02), vy: rand(-25, 25), r, hp: Math.max(1, Math.round(r / 13 * D.hp)), rot: rand(0, TAU), vr: rand(-1.5, 1.5), flash: 0 });
+    vx: -rand(130, 230) * (1 + F.L * 0.02), vy: rand(-25, 25), r, hp: Math.max(1, Math.round(r / 13 * D.hp)), rot: rand(0, TAU), vr: rand(-1.5, 1.5), flash: 0 });
 }
 function spawnJetSquad() {
-  const D = DIFF[settings.diff];
-  const n = 1 + (F.idx >= 4 && Math.random() < 0.4 ? 1 : 0) + (F.idx >= 9 && Math.random() < 0.3 ? 1 : 0);
+  const D = F.D;
+  const n = 1 + (F.L >= 4 && Math.random() < 0.4 ? 1 : 0) + (F.L >= 9 && Math.random() < 0.3 ? 1 : 0);
   const baseY = rand(130, G.H - 130), color = F.uni.id === 'home' ? pick(['#ff5a5a', '#ffb02e', '#c27bff']) : F.uni.enemy;
   for (let i = 0; i < n; i++) {
-    const hp = Math.max(2, Math.round((3 + F.idx * 0.2) * D.hp));
+    const hp = Math.max(2, Math.round((3 + F.L * 0.2) * D.hp));
     F.enemies.push({ type: 'jet', color, spr: enemyJetSprite(color), x: G.W + 40 + i * 80, y0: clamp(baseY + (i - (n - 1) / 2) * 75, 60, G.H - 60), y: baseY,
       amp: rand(25, 70), freq: rand(1.2, 2.0), ph: rand(0, TAU), vx: -rand(170, 225), r: 24, hp, maxHp: hp, shootCd: rand(1.0, 2.2), t: 0, flash: 0 });
   }
 }
 function spawnMonster(x, y, small) {
-  const D = DIFF[settings.diff], hp = Math.max(4, Math.round((small ? 6 : 9 + F.idx * 1.1) * D.hp));
+  const D = F.D, hp = Math.max(4, Math.round((small ? 6 : 9 + F.L * 1.1) * D.hp));
   F.enemies.push({ type: 'mon', x: x || G.W + 70, y0: y || rand(140, G.H - 140), y: y || G.H / 2, r: small ? 30 : rand(38, 46), hp, maxHp: hp,
     vx: -rand(small ? 90 : 60, small ? 120 : 90), amp: rand(40, 90), freq: rand(0.6, 1.0), ph: rand(0, TAU), spitCd: rand(1.5, 2.8), t: 0, flash: 0,
     color: F.uni.id === 'home' || F.uni.id === 'end' && small ? pick(MONSTER_COLORS) : F.uni.monster, eyes: Math.random() < 0.4 ? 3 : 1 });
@@ -1508,7 +1889,7 @@ function spawnPickup(type, x, y, vx, vy) {
 }
 function spawnUpdate(dt, D) {
   if (F.p.dead || F.arrived) return;
-  const L = F.idx, t = F.t;
+  const L = F.L, t = F.t;
   if (!F.isBoss && (t < 2.2 || t > F.dur - 6)) return;
   if (F.isBoss && t < 2.2) return;
   let rock = 0, jet = 0, mon = 0;
@@ -1516,8 +1897,8 @@ function spawnUpdate(dt, D) {
   else if (F.isHome) { rock = 0.9; jet = 0.5; mon = 0.2; }
   else {
     rock = 0.6 + L * 0.035;
-    jet = L === 0 ? (t > 14 ? 0.14 : 0) : 0.14 + L * 0.028;
-    mon = L === 0 ? 0 : L === 1 ? (t > F.dur * 0.5 ? 0.06 : 0) : 0.05 + L * 0.014;
+    jet = F.idx === 0 ? (t > 14 ? 0.14 : 0) : 0.14 + L * 0.028;
+    mon = F.idx === 0 ? 0 : F.idx === 1 ? (t > F.dur * 0.5 ? 0.06 : 0) : 0.05 + L * 0.014;
   }
   F.acc.rock += rock * D.spawn * dt; F.acc.jet += jet * D.spawn * dt; F.acc.mon += mon * D.spawn * dt;
   while (F.acc.rock >= 1) { F.acc.rock -= 1; spawnRock(); }
@@ -1536,9 +1917,41 @@ function spawnUpdate(dt, D) {
 
 // ---------------- weapons ----------------
 function fireBullets() {
-  const p = F.p, ys = p.power > 0 ? [-10, 10] : [0];
-  for (const dy of ys) F.bullets.push({ x: p.x + 50, y: p.y + 3 + dy, vx: 980, vy: p.power > 0 ? dy * 4 : 0, r: 6, dmg: 1 });
+  const p = F.p, pw = p.power > 0;
+  if (p.weapon === 'triple') {
+    for (const a of pw ? [-0.36, -0.18, 0, 0.18, 0.36] : [-0.18, 0, 0.18]) F.bullets.push({ x: p.x + 50, y: p.y + 3, vx: Math.cos(a) * 950, vy: Math.sin(a) * 950, r: 6, dmg: 1 });
+  } else {
+    for (const dy of pw ? [-10, 10] : [0]) F.bullets.push({ x: p.x + 50, y: p.y + 3 + dy, vx: 980, vy: pw ? dy * 4 : 0, r: 6, dmg: 1 });
+  }
   Sfx.play('shoot');
+}
+const FLAME_R = 270;
+function inFlame(p, x, y, r) {
+  const dx = x - (p.x + 48), dy = y - (p.y + 3);
+  return dx > -r && dx < FLAME_R + r && Math.abs(dy) < 26 + Math.max(0, dx) * 0.42 + r;
+}
+function flameTick(dt) {
+  const p = F.p, dps = p.power > 0 ? 15 : 10;
+  for (let i = 0; i < 3; i++) {
+    const a = rand(-0.36, 0.36), sp = rand(380, 560);
+    addPart({ x: p.x + 52, y: p.y + 3, vx: Math.cos(a) * sp + 60, vy: Math.sin(a) * sp, life: rand(0.32, 0.48), size: rand(7, 12), color: pick(['#ffd66b', '#ff8a3d', '#ff5a2e', '#fff1b0']), flame: true, drag: 1.6 });
+  }
+  for (const e of F.enemies) if (!e.dead && inFlame(p, e.x, e.y, e.r)) damage(e, dps * dt, true);
+  const b = F.boss; if (b && !b.dead && b.entered && inFlame(p, b.x, b.y, b.r * 0.85)) damageBoss(dps * dt, true);
+  for (const q of F.eb) if (inFlame(p, q.x, q.y, q.r)) { q.gone = true; addPart({ x: q.x, y: q.y, vx: 0, vy: -40, life: 0.3, size: 6, color: '#ffd66b' }); }
+  Sfx.play('flame');
+}
+function laserTick(dt) {
+  const p = F.p, dps = p.power > 0 ? 12 : 8, y = p.y + 3, w = p.power > 0 ? 14 : 9;
+  F.laserW = w; F.laserHits = [];
+  for (const e of F.enemies) if (!e.dead && e.x > p.x + 20 && e.x < G.W + e.r && Math.abs(e.y - y) < e.r + w) { damage(e, dps * dt, true); F.laserHits.push(e); }
+  const b = F.boss; if (b && !b.dead && b.entered && Math.abs(b.y - y) < b.r * 0.9) { damageBoss(dps * dt, true); F.laserHits.push(b); }
+  Sfx.play('laser');
+}
+function setWeapon(id) {
+  const P = prof(); if (!F.p || !owns(P, id)) return;
+  if (F.p.weapon !== id) { F.p.weapon = id; F.p.fireCd = 0; P.weapon = id; persist(); Sfx.play('click'); addText(N(SHOP_ITEMS[id].name), F.p.x, F.p.y - 46, '#bff8ff'); }
+  updateHudButtons();
 }
 function pickTarget() {
   let best = null, bs = -1e9; const p = F.p;
@@ -1561,17 +1974,17 @@ function fireMissile() {
 
 // ---------------- damage ----------------
 function hurtPlayer(d) {
-  const p = F.p, D = DIFF[settings.diff];
+  const p = F.p, D = F.D;
   if (p.inv > 0 || p.dead || F.arrived) return;
   if (p.shield > 0) { for (let i = 0; i < 8; i++) addPart({ x: p.x + 20, y: p.y, vx: rand(-150, 150), vy: rand(-150, 150), life: 0.4, size: 3, color: '#7ff6ff' }); return; }
   p.hp -= d * D.dmg; p.inv = 1.1; F.shake = 12; Sfx.play('hurt');
   if (p.hp <= 0) { p.hp = 0; p.dead = true; explosion(p.x, p.y, 50, '#ff8a3d'); explosion(p.x + 20, p.y - 10, 30, '#ffffff'); Sfx.play('bigboom'); Sfx.play('down'); }
 }
-function damage(e, d) {
+function damage(e, d, cont) {
   if (e.dead) return;
   e.hp -= d; e.flash = 0.08;
-  addPart({ x: e.x - e.r * 0.6, y: e.y + rand(-e.r, e.r) * 0.4, vx: rand(-60, 80), vy: rand(-80, 80), life: 0.25, size: 2.5, color: '#ffffff' });
-  if (e.hp <= 0) kill(e); else Sfx.play('hit');
+  if (!cont || Math.random() < 0.25) addPart({ x: e.x - e.r * 0.6, y: e.y + rand(-e.r, e.r) * 0.4, vx: rand(-60, 80), vy: rand(-80, 80), life: 0.25, size: 2.5, color: '#ffffff' });
+  if (e.hp <= 0) kill(e); else if (!cont) Sfx.play('hit');
 }
 function kill(e, crash) {
   if (e.dead) return;
@@ -1589,13 +2002,14 @@ function kill(e, crash) {
   else if (e.type === 'mon') { if (r < 0.45) spawnPickup('rocket', e.x, e.y, -80); if (Math.random() < 0.3) spawnPickup('heart', e.x, e.y + 20, -80); if (Math.random() < 0.12) spawnPickup('shield', e.x, e.y - 20, -80); }
   else { if (r < 0.04) spawnPickup('heart', e.x, e.y, -100); else if (r < 0.09) spawnPickup('rocket', e.x, e.y, -100); }
 }
-function damageBoss(d) {
+function damageBoss(d, cont) {
   const b = F.boss; if (!b || b.dead) return;
   b.hp -= d; b.flash = 0.06;
+  if (cont && Math.random() < 0.3) addPart({ x: b.x - b.r * 0.7, y: b.y + rand(-40, 40), vx: rand(-80, 40), vy: rand(-80, 80), life: 0.3, size: 3, color: '#ffffff' });
   if (b.hp <= 0) {
     b.hp = 0; b.dead = true; b.deathT = 0; Sfx.play('bigboom');
     F.eb.length = 0; for (const e of F.enemies) kill(e, true);
-  } else Sfx.play('hit');
+  } else if (!cont) Sfx.play('hit');
 }
 function explodeMissile(m, hit) {
   if (hit.type === 'boss') damageBoss(12); else damage(hit, 8);
@@ -1608,9 +2022,9 @@ function shootAt(x, y, spd, kind, off) {
 }
 function collect(k) {
   const p = F.p, P = prof(); k.gone = true;
-  if (k.type === 'star') { P.stars++; Sfx.play('star'); }
+  if (k.type === 'star') { P.stars += F.D.starVal; Sfx.play('star'); }
   else if (k.type === 'heart') { p.hp = Math.min(p.maxHp, p.hp + 30); addText('+30', p.x, p.y - 40, '#ff8fb0'); Sfx.play('heal'); }
-  else if (k.type === 'rocket') { p.ms = Math.min(MAX_MISSILES, p.ms + 3); addText('+3', p.x, p.y - 40, '#ffd66b'); Sfx.play('pickup'); updateHudButtons(); }
+  else if (k.type === 'rocket') { p.ms = Math.min(p.maxMs, p.ms + 3); addText('+3', p.x, p.y - 40, '#ffd66b'); Sfx.play('pickup'); updateHudButtons(); }
   else if (k.type === 'power') { p.power = 10; Sfx.play('power'); }
   else if (k.type === 'shield') { p.shield = 8; Sfx.play('power'); }
   for (let i = 0; i < 8; i++) addPart({ x: k.x, y: k.y, vx: rand(-120, 120), vy: rand(-120, 120), life: 0.4, size: 2.5, color: k.type === 'star' ? '#ffd66b' : '#ffffff' });
@@ -1618,7 +2032,7 @@ function collect(k) {
 
 // ---------------- boss ----------------
 function spawnBoss() {
-  const D = DIFF[settings.diff], hp = Math.round(180 * D.hp);
+  const D = F.D, hp = Math.round(180 * D.hp);
   F.boss = { type: 'boss', x: G.W + 230, y: G.H / 2, r: 105, hp, maxHp: hp, t: 0, atk: 2.4, minion: 7, spiral: 4, flash: 0, dead: false, deathT: 0, entered: false };
   Sfx.music('boss');
 }
@@ -1650,7 +2064,7 @@ function arrive() {
   F.eb.length = 0;
 }
 function updateFlight(dt) {
-  const p = F.p, D = DIFF[settings.diff], W = G.W, H = G.H, k = input.keys;
+  const p = F.p, D = F.D, W = G.W, H = G.H, k = input.keys;
   F.t += dt;
   if (F.shake > 0) F.shake = Math.max(0, F.shake - dt * 30);
   if (F.banner) { F.banner.t += dt; if (F.banner.t > F.banner.dur) F.banner = null; }
@@ -1671,10 +2085,15 @@ function updateFlight(dt) {
   }
   p.inv = Math.max(0, p.inv - dt); p.power = Math.max(0, p.power - dt); p.shield = Math.max(0, p.shield - dt); p.msCd = Math.max(0, p.msCd - dt);
 
-  if (!p.dead && !F.arrived && (settings.autofire || input.fire || k.Space)) {
+  const firing = !p.dead && !F.arrived && (settings.autofire || input.fire || k.Space);
+  F.flameOn = firing && p.weapon === 'flame';
+  F.laserOn = firing && p.weapon === 'laser';
+  if (firing && (p.weapon === 'blaster' || p.weapon === 'triple')) {
     p.fireCd -= dt;
-    if (p.fireCd <= 0) { fireBullets(); p.fireCd = 0.16; }
+    if (p.fireCd <= 0) { fireBullets(); p.fireCd = p.weapon === 'triple' ? 0.2 : 0.16; }
   }
+  if (F.flameOn) flameTick(dt);
+  if (F.laserOn) laserTick(dt);
   spawnUpdate(dt, D);
   if (F.isBoss && !F.bossWarned && F.t > 20) { F.bossWarned = true; setBanner(T('warning'), 3, '#ff7a9a'); Sfx.play('warning'); F.bossAt = F.t + 3; }
   if (F.isBoss && F.bossWarned && !F.boss && F.t >= F.bossAt) spawnBoss();
@@ -1714,7 +2133,7 @@ function updateFlight(dt) {
   for (const k2 of F.pickups) {
     k2.t += dt;
     const dx = p.x - k2.x, dy = p.y - k2.y, d = Math.hypot(dx, dy) || 1;
-    if (d < 150 && !p.dead) { k2.x += dx / d * 500 * dt; k2.y += dy / d * 500 * dt; }
+    if (d < p.magnet && !p.dead) { k2.x += dx / d * 500 * dt; k2.y += dy / d * 500 * dt; }
     else { k2.x += k2.vx * dt; k2.y += (k2.vy + Math.sin(k2.t * 3) * 18) * dt; k2.vy *= 1 - Math.min(1, dt * 2); }
     if (k2.x < -40) k2.gone = true;
   }
@@ -1777,6 +2196,7 @@ function renderFlight(ctx) {
   ctx.save();
   if (F.shake > 0) ctx.translate(rand(-1, 1) * F.shake * 0.6, rand(-1, 1) * F.shake * 0.6);
   BG.draw(ctx);
+  if (STAR_PATTERNS[F.dest]) drawConstellation(ctx, F.dest, W * 0.66 - F.t * 3, H * 0.42, 250, PLANETS[F.dest].look.star, 0.45, t);
   if (F.t < 4 && F.from) { const a = ease(F.t / 4); drawPlanet(ctx, F.from, lerp(W * 0.02, -420, a), H * 0.62, lerp(260, 200, a), px); }
   if (F.isBoss) { const r = 120 + (F.boss && F.boss.dead ? ease(F.boss.deathT / 2.4) * 160 : 0); drawPlanet(ctx, 'core', W + 40 - r * 0.3, H * 0.5, r, px); }
   else if (F.approach > 0) { const a = ease(F.approach); drawPlanet(ctx, F.dest, lerp(W + 380, W * 0.93, a), H * 0.5, lerp(150, 330, a), px); }
@@ -1819,6 +2239,16 @@ function renderFlight(ctx) {
   for (const b of F.bullets) { ctx.fillStyle = 'rgba(94,240,255,0.35)'; rrect(ctx, b.x - 16, b.y - 5, 32, 10, 5); ctx.fill(); ctx.fillStyle = '#e8feff'; rrect(ctx, b.x - 11, b.y - 2.5, 22, 5, 2.5); ctx.fill(); }
   ctx.restore();
   for (const m of F.missiles) drawRocket(ctx, m.x, m.y, 15, m.a, true);
+  if (F.laserOn && !p.dead) {
+    const y = p.y + 3, x0 = p.x + 52, w = F.laserW * (0.85 + 0.15 * Math.sin(t * 50));
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = 'rgba(255,90,200,0.22)'; ctx.fillRect(x0, y - w * 1.4, W - x0 + 20, w * 2.8);
+    ctx.fillStyle = 'rgba(255,106,213,0.75)'; ctx.fillRect(x0, y - w * 0.5, W - x0 + 20, w);
+    ctx.fillStyle = '#fff0fb'; ctx.fillRect(x0, y - w * 0.18, W - x0 + 20, w * 0.36);
+    drawGlow(ctx, x0, y, 26, '#ff6ad5', 0.9);
+    for (const e of F.laserHits || []) drawGlow(ctx, e.x - e.r * 0.6, y, 20 + Math.random() * 10, '#ffd1f2', 0.8);
+    ctx.restore();
+  }
 
   if (!p.dead) {
     const blink = p.inv > 0 && !F.arrived && Math.floor(p.inv * 10) % 2 === 0;
@@ -1837,6 +2267,7 @@ function renderFlight(ctx) {
     const a = Math.max(0, q.life / q.max);
     if (q.ring) { ctx.globalAlpha = a; ctx.strokeStyle = q.color; ctx.lineWidth = 3 * a + 1; ctx.beginPath(); ctx.arc(q.x, q.y, q.size * (1.2 - a), 0, TAU); ctx.stroke(); }
     else if (q.flash) drawGlow(ctx, q.x, q.y, q.size, q.color, a);
+    else if (q.flame) { ctx.globalAlpha = a * 0.85; ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = q.color; circle(ctx, q.x, q.y, q.size * (1.7 - a)); ctx.globalCompositeOperation = 'source-over'; }
     else if (q.smoke) { ctx.globalAlpha = a * 0.45; ctx.fillStyle = q.color; circle(ctx, q.x, q.y, q.size * (1.6 - a)); }
     else { ctx.globalAlpha = a; ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = q.color; circle(ctx, q.x, q.y, q.size * (0.5 + a * 0.5)); ctx.globalCompositeOperation = 'source-over'; }
   }
@@ -1910,7 +2341,7 @@ function drawHUD(ctx) {
 function startVisit(pid) {
   const P = prof(), pl = PLANETS[pid];
   Object.assign(V, { pid, idx: ROUTE.indexOf(pid), t: 0, collected: P.progress > ROUTE.indexOf(pid), collectT: 0, parts: [], giftM: pl.gift.m, giftH: pl.gift.heal });
-  if (!V.collected) { P.missiles = Math.min(MAX_MISSILES, P.missiles + pl.gift.m); P.hp = Math.min(100, P.hp + pl.gift.heal); persist(); }
+  if (!V.collected) { const mh = maxHpOf(P); P.missiles = Math.min(maxMsOf(P), P.missiles + pl.gift.m); P.hp = Math.min(mh, P.hp + Math.round(pl.gift.heal / 100 * mh)); persist(); }
   BG.setUniverse(uniOf(pid));
   setMode('visit');
   Sfx.play('arrive'); Sfx.music('calm');
@@ -1967,7 +2398,7 @@ function renderVictory(ctx) {
   if (Math.random() < 0.06) explosion(rand(W * 0.05, W * 0.55), rand(H * 0.1, H * 0.5), rand(25, 45), hslHex(rand(0, 360), 90, 65), VIC.parts);
   const crystals = ROUTE.slice(0, TOTAL_CRYSTALS), back = [], front = [];
   crystals.forEach((pid, i) => { const a = t * 0.5 + i / crystals.length * TAU; (Math.sin(a) < 0 ? back : front).push([pid, a]); });
-  const drawC = ([pid, a]) => { const s = 13 + 5 * Math.sin(a); drawCrystal(ctx, cx + Math.cos(a) * 250, cy + Math.sin(a) * 80, s, crystalColor(pid, t), t + a); };
+  const drawC = ([pid, a]) => { const s = 10 + 4 * Math.sin(a); drawCrystal(ctx, cx + Math.cos(a) * 260, cy + Math.sin(a) * 85, s, crystalColor(pid, t), t + a); };
   back.forEach(drawC);
   drawPlanet(ctx, 'earth', cx, cy, 160, px);
   front.forEach(drawC);
@@ -2012,6 +2443,7 @@ function makeIcons() {
   ICONS.heart = mk(x => drawHeart(x, 32, 34, 22));
   ICONS.rocket = mk(x => drawRocket(x, 34, 34, 26, -0.6));
   ICONS.crystal = mk(x => drawCrystal(x, 32, 32, 22, '#7ff6ff', 0.4, false));
+  for (const it of [...WEAPONS, ...UPGRADES]) ICONS['w_' + it.id] = mk(x => drawItemIcon(x, it.id, 32, 32, 24));
 }
 const _crystalIcons = {};
 function crystalIcon(color) { return _crystalIcons[color] || (_crystalIcons[color] = (() => { const c = makeCanvas(64, 64), x = c.getContext('2d'); drawCrystal(x, 32, 32, 22, color, 0.4, false); return c.toDataURL(); })()); }
@@ -2054,6 +2486,7 @@ function rerender() {
     case 's-visit': renderVisitUI(); break;
     case 's-victory': renderVictoryUI(); break;
     case 's-hud': updateHudButtons(); break;
+    case 's-hangar': renderHangar(); break;
   }
 }
 function fadeTo(fn) {
@@ -2111,7 +2544,8 @@ function drawPreview() {
 }
 function createPilot() {
   const name = $('pilot-name').value.trim().slice(0, 14) || N(CHAR[C.char].name);
-  const P = { id: Date.now().toString(36) + randi(1000), name, char: C.char, color: C.color, progress: 0, stars: 0, missiles: START_MISSILES, hp: 100, completed: false, wins: 0 };
+  const P = { id: Date.now().toString(36) + randi(1000), name, char: C.char, color: C.color, progress: 0, stars: 0, missiles: START_MISSILES, hp: 100, completed: false, wins: 0,
+    owned: ['blaster', 'suit'], weapon: 'blaster', paint: 'suit', diff: 'easy' };
   save.profiles.push(P); save.current = P.id; persist();
   Sfx.play('crystal');
   showMap();
@@ -2145,7 +2579,8 @@ function nodeState(nd, P) { if (nd.ri < 0) return 'home'; if (nd.ri < P.progress
 function renderMap() {
   const P = prof(); if (!P) return;
   const face = $('map-face'); drawFace(face, P); $('map-name').textContent = P.name;
-  $('map-stats').innerHTML = `<span>${img('crystal')}<b>${Math.min(P.progress, TOTAL_CRYSTALS)}/${TOTAL_CRYSTALS}</b></span><span>${img('star')}<b>${P.stars}</b></span><span>${img('rocket')}<b>${P.missiles}</b></span><span>${img('heart')}<b>${P.hp}%</b></span>`;
+  $('map-stats').innerHTML = `<span>${img('crystal')}<b>${Math.min(P.progress, TOTAL_CRYSTALS)}/${TOTAL_CRYSTALS}</b></span><span>${img('star')}<b>${P.stars}</b></span><span>${img('rocket')}<b>${P.missiles}</b></span><span>${img('heart')}<b>${Math.round(P.hp / maxHpOf(P) * 100)}%</b></span>`;
+  $('btn-map-hangar').classList.toggle('pulse', P.stars >= 30 && P.owned.length <= 2);
   const curIdx = UNIVERSES.findIndex(u => u.id === currentUniId(P));
   $('uni-tabs').innerHTML = UNIVERSES.map((u, i) => {
     const locked = i > curIdx && !P.completed;
@@ -2198,8 +2633,10 @@ function renderDest(P, nd) {
   const status = nd.state === 'done' ? `<span class="st done"><img class="ico" src="${crystalIcon(crystalColor(nd.pid, 0))}" alt="">${esc(T('done'))}</span>`
     : nd.state === 'locked' ? `<span class="st">${SVG.lock}${esc(T('locked'))}</span>`
     : nd.state === 'home' ? `<span class="st">${esc(T('start'))}</span>` : '';
-  c.innerHTML = `<canvas class="dest-planet"></canvas><div class="dest-text"><h3></h3><p></p>${status}</div>` +
+  const diffPick = nd.state === 'next' ? `<div class="diff-pick"><span class="dl">${esc(T('difficulty'))}</span><div class="seg">${DIFF_IDS.map(d => `<button class="chip sm ${P.diff === d ? 'on' : ''}" data-diff="${d}">${esc(T(d))}</button>`).join('')}</div><span class="dd">${esc(T((P.diff || 'easy') + 'Desc'))}</span></div>` : '';
+  c.innerHTML = `<canvas class="dest-planet"></canvas><div class="dest-text"><h3></h3><p></p>${status}</div>${diffPick}` +
     (nd.state === 'next' ? `<button class="btn big fly" id="btn-fly"></button>` : '');
+  c.querySelectorAll('[data-diff]').forEach(b => b.onclick = () => { P.diff = b.dataset.diff; persist(); Sfx.play('click'); renderDest(P, nd); });
   drawPlanetCanvas(c.querySelector('canvas'), nd.pid, 34);
   c.querySelector('h3').textContent = nd.state === 'next' ? (home ? T('flyHome') : T('nextStop', { p: N(pl.name) })) : N(pl.name);
   c.querySelector('p').textContent = N(pl.fact);
@@ -2213,6 +2650,13 @@ function updateHudButtons() {
   $('missile-count').textContent = F.p.ms;
   $('btn-missile').classList.toggle('empty', F.p.ms <= 0);
   $('btn-fire').style.display = settings.autofire ? 'none' : '';
+  $('s-hud').classList.toggle('manual', !settings.autofire);
+  const P = prof(), owned = WEAPONS.filter(w => owns(P, w.id)), bar = $('weapon-bar');
+  const key = owned.length < 2 ? '' : owned.map(w => w.id).join(',') + '|' + F.p.weapon + '|' + settings.lang;
+  if (bar.dataset.key !== key) {
+    bar.dataset.key = key;
+    bar.innerHTML = owned.length < 2 ? '' : owned.map(w => `<button class="wbtn ${F.p.weapon === w.id ? 'on' : ''}" data-w="${w.id}" aria-label="${esc(N(w.name))}"><img src="${ICONS['w_' + w.id]}" alt=""></button>`).join('');
+  }
 }
 function missileBtnShake() { const b = $('btn-missile'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
 function openPause() {
@@ -2256,7 +2700,7 @@ function renderVisitUI() {
 }
 function onCrystalCollected() { $('visit-hint').style.display = 'none'; setTimeout(() => { if (G.mode === 'visit') renderVisitPanel(); }, 650); }
 function renderVisitPanel() {
-  const P = prof(), mFull = P.missiles >= MAX_MISSILES, hFull = P.hp >= 100;
+  const P = prof(), mh = maxHpOf(P), mm = maxMsOf(P), mFull = P.missiles >= mm, hFull = P.hp >= mh;
   $('visit-panel').innerHTML = `
     <div class="got"><img class="ico" src="${crystalIcon(crystalColor(V.pid, 0))}" alt=""><span></span></div>
     <div class="shop">
@@ -2265,18 +2709,68 @@ function renderVisitPanel() {
         <button class="buy" id="buy-m" ${P.stars < COST_MISSILES || mFull ? 'disabled' : ''}>${img('rocket')}<span class="bt"></span><span class="cost">${img('star')}${COST_MISSILES}</span></button>
         <button class="buy" id="buy-r" ${P.stars < COST_REPAIR || hFull ? 'disabled' : ''}>${img('heart')}<span class="bt"></span><span class="cost">${img('star')}${COST_REPAIR}</span></button>
       </div>
-      <div class="shop-now">${img('rocket')}<b>${P.missiles}</b>${img('heart')}<b>${P.hp}%</b></div>
+      <div class="shop-now">${img('rocket')}<b>${P.missiles}/${mm}</b>${img('heart')}<b>${Math.round(P.hp / mh * 100)}%</b></div>
     </div>
-    <button class="btn big" id="visit-continue"></button>`;
+    <div class="visit-actions"><button class="btn gold" id="visit-hangar"></button><button class="btn big" id="visit-continue"></button></div>`;
   const pnl = $('visit-panel');
   pnl.querySelector('.got span').textContent = T('crystalGot');
   pnl.querySelector('.sh').textContent = T('shop');
   pnl.querySelector('#buy-m .bt').textContent = mFull ? T('full') : T('buyMissiles');
   pnl.querySelector('#buy-r .bt').textContent = hFull ? T('full') : T('buyRepair');
   pnl.querySelector('#visit-continue').textContent = T('continue');
-  pnl.querySelector('#buy-m').onclick = () => { if (P.stars >= COST_MISSILES && !mFull) { P.stars -= COST_MISSILES; P.missiles = Math.min(MAX_MISSILES, P.missiles + 3); persist(); Sfx.play('buy'); renderVisitPanel(); } };
-  pnl.querySelector('#buy-r').onclick = () => { if (P.stars >= COST_REPAIR && !hFull) { P.stars -= COST_REPAIR; P.hp = 100; persist(); Sfx.play('heal'); renderVisitPanel(); } };
+  pnl.querySelector('#visit-hangar').textContent = T('hangar');
+  pnl.querySelector('#visit-hangar').onclick = () => { Sfx.play('click'); showHangar('visit'); };
+  pnl.querySelector('#buy-m').onclick = () => { if (P.stars >= COST_MISSILES && !mFull) { P.stars -= COST_MISSILES; P.missiles = Math.min(mm, P.missiles + 3); persist(); Sfx.play('buy'); renderVisitPanel(); } };
+  pnl.querySelector('#buy-r').onclick = () => { if (P.stars >= COST_REPAIR && !hFull) { P.stars -= COST_REPAIR; P.hp = mh; persist(); Sfx.play('heal'); renderVisitPanel(); } };
   pnl.querySelector('#visit-continue').onclick = () => { Sfx.play('click'); fadeTo(showMap); };
+}
+
+// ---------------- hangar ----------------
+let hangarTab = 'weapons', hangarFrom = 'map';
+function showHangar(from) { hangarFrom = from || 'map'; showScreen('s-hangar'); renderHangar(); }
+function closeHangar() {
+  Sfx.play('click');
+  if (hangarFrom === 'visit' && G.mode === 'visit') { showScreen('s-visit'); renderVisitUI(); } else showMap();
+}
+function renderHangar() {
+  const P = prof(); if (!P) return;
+  $('hangar-wallet').innerHTML = `${img('star')}<b>${P.stars}</b>`;
+  const c = $('hangar-jet'), x = c.getContext('2d');
+  x.clearRect(0, 0, c.width, c.height);
+  x.save(); x.translate(c.width * 0.54, c.height * 0.5); x.scale(3.6, 3.6);
+  x.fillStyle = '#c9fbff'; ellipse(x, -62, 2, 12, 5);
+  x.drawImage(jetSprite(P.color, P.paint), -60, -35, 120, 70); x.restore();
+  const w = SHOP_ITEMS[P.weapon] || WEAPONS[0], pt = SHOP_ITEMS[P.paint] || PAINTS[0];
+  $('hangar-eq').innerHTML = `<span><img class="ico" src="${ICONS['w_' + w.id]}" alt="">${esc(N(w.name))}</span><span><canvas id="eq-paint" width="68" height="68"></canvas>${esc(N(pt.name))}</span><span>${img('heart')}${maxHpOf(P)}</span><span>${img('rocket')}${maxMsOf(P)}</span>`;
+  drawItemIcon($('eq-paint').getContext('2d'), pt.id, 34, 34, 28, P.color);
+  $('hangar-tabs').innerHTML = [['weapons', T('weapons')], ['upgrades', T('upgrades')], ['paint', T('paint')]]
+    .map(([id, l]) => `<button class="tab ${hangarTab === id ? 'on' : ''}" data-ht="${id}">${esc(l)}</button>`).join('');
+  const items = hangarTab === 'weapons' ? WEAPONS : hangarTab === 'upgrades' ? UPGRADES : PAINTS, equippable = hangarTab !== 'upgrades';
+  $('hangar-grid').innerHTML = items.map(it => {
+    const own = owns(P, it.id), on = (hangarTab === 'weapons' && P.weapon === it.id) || (hangarTab === 'paint' && P.paint === it.id);
+    const lockedBy = it.needs && !owns(P, it.needs) ? it.needs : null;
+    let btn;
+    if (own) btn = equippable ? (on ? `<button class="hbuy on" disabled>${esc(T('inUse'))}</button>` : `<button class="hbuy use" data-use="${it.id}">${esc(T('use'))}</button>`) : `<button class="hbuy on" disabled>${esc(T('owned'))}</button>`;
+    else if (lockedBy) btn = `<button class="hbuy" disabled>${SVG.lock}<small>${esc(N(SHOP_ITEMS[lockedBy].name))}</small></button>`;
+    else if (P.stars >= it.cost) btn = `<button class="hbuy buy" data-buy="${it.id}">${img('star')}${it.cost}</button>`;
+    else btn = `<button class="hbuy" disabled><span>${img('star')}${it.cost}</span><small>${esc(T('needStars', { s: it.cost - P.stars }))}</small></button>`;
+    return `<div class="hitem ${own ? 'own' : ''} ${on ? 'on' : ''}"><canvas class="hico" data-icon="${it.id}" width="128" height="128"></canvas><div class="htxt"><b>${esc(N(it.name))}</b>${it.desc ? `<span>${esc(N(it.desc))}</span>` : ''}</div>${btn}</div>`;
+  }).join('');
+  $('hangar-grid').querySelectorAll('canvas[data-icon]').forEach(cv => drawItemIcon(cv.getContext('2d'), cv.dataset.icon, 64, 64, 56, P.color));
+}
+function buyItem(id) {
+  const P = prof(), it = SHOP_ITEMS[id];
+  if (!P || !it || owns(P, id) || P.stars < it.cost || (it.needs && !owns(P, it.needs))) return;
+  P.stars -= it.cost; P.owned.push(id);
+  if (WEAPONS.includes(it)) P.weapon = id;
+  if (PAINTS.includes(it)) P.paint = id;
+  if (id === 'armor1' || id === 'armor2') P.hp = Math.min(maxHpOf(P), P.hp + 25);
+  persist(); Sfx.play('upgrade'); renderHangar();
+}
+function useItem(id) {
+  const P = prof(), it = SHOP_ITEMS[id]; if (!P || !owns(P, id)) return;
+  if (WEAPONS.includes(it)) P.weapon = id; else if (PAINTS.includes(it)) P.paint = id;
+  persist(); Sfx.play('click'); renderHangar();
 }
 
 // ---------------- victory ----------------
@@ -2313,7 +2807,6 @@ function openSettings(back) {
   const onoff = key => opt(key, true, T('on')) + opt(key, false, T('off'));
   openModal(`<h2>${esc(T('settings'))}</h2>
     ${row(T('language'), LANGS.map(l => opt('lang', l, LANG_NAMES[l])).join(''))}
-    ${row(T('difficulty'), ['easy', 'normal', 'hard'].map(d => opt('diff', d, T(d))).join(''))}
     ${row(T('autofire'), onoff('autofire'))}
     ${row(T('sound'), onoff('sound'))}
     ${row(T('music'), onoff('music'))}
@@ -2347,6 +2840,12 @@ function bindUI() {
   $('btn-start').onclick = createPilot;
   $('btn-map-back').onclick = showPilots;
   $('btn-map-settings').onclick = () => openSettings();
+  $('hangar-ico').src = ICONS.rocket;
+  $('btn-map-hangar').onclick = () => { Sfx.play('click'); showHangar('map'); };
+  $('btn-hangar-back').onclick = closeHangar;
+  $('hangar-tabs').onclick = e => { const b = e.target.closest('[data-ht]'); if (!b) return; Sfx.play('click'); hangarTab = b.dataset.ht; renderHangar(); };
+  $('hangar-grid').onclick = e => { const b = e.target.closest('[data-buy],[data-use]'); if (!b) return; if (b.dataset.buy) buyItem(b.dataset.buy); else useItem(b.dataset.use); };
+  $('weapon-bar').addEventListener('pointerdown', e => { const b = e.target.closest('[data-w]'); if (!b) return; e.preventDefault(); e.stopPropagation(); setWeapon(b.dataset.w); });
   $('uni-tabs').onclick = e => { const b = e.target.closest('[data-u]'); if (!b || b.disabled) return; Sfx.play('click'); mapUni = b.dataset.u; mapSel = null; BG.setUniverse(UNIVERSES.find(u => u.id === mapUni)); renderMap(); };
   $('btn-pause').onclick = openPause;
   const mb = $('btn-missile');
@@ -2367,7 +2866,13 @@ function loadSave(data) {
   if (s && Array.isArray(s.profiles)) {
     save.profiles = s.profiles; save.current = s.current || null;
     save.settings = Object.assign({}, DEFAULT_SETTINGS, s.settings || {});
+    if (!s.v || s.v < 2) {
+      // Version 1 had 14 crystals. Pilots who got past Zephyra continue into the new universes.
+      for (const P of save.profiles) if ((P.progress | 0) >= 13) { P.progress = ROUTE.indexOf('orion'); P.completed = false; }
+    }
   }
+  save.v = 2;
+  for (const P of save.profiles) fixPilot(P, save.settings.diff);
   settings = save.settings;
 }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* storage may be unavailable */ } }
@@ -2433,6 +2938,7 @@ window.addEventListener('keydown', e => {
   if (e.target && e.target.tagName === 'INPUT') return;
   input.keys[e.code] = true;
   if (e.code === 'KeyM' || e.code === 'KeyX') fireMissile();
+  if (G.mode === 'flight' && /^Digit[1-4]$/.test(e.code)) { const owned = WEAPONS.filter(w => owns(prof(), w.id)), w = owned[+e.code.slice(5) - 1]; if (w) setWeapon(w.id); }
   if ((e.code === 'Escape' || e.code === 'KeyP') && G.mode === 'flight') { if (G.paused) { closeModal(); G.paused = false; } else openPause(); }
   if (G.mode === 'flight' && e.code.startsWith('Arrow')) e.preventDefault();
 });
@@ -2460,7 +2966,7 @@ function boot(data) {
   registerSW();
 }
 // for testing in a browser console
-window.__cotu = { G, F, V, get save() { return save; }, startFlight, startVisit, showVictory, showMap, showTitle, updateFlight, persist, fireMissile, spawnBoss,
+window.__cotu = { G, F, V, get save() { return save; }, startFlight, startVisit, showVictory, showMap, showTitle, updateFlight, persist, fireMissile, spawnBoss, setWeapon, buyItem, showHangar, renderMap,
   art: { drawCrystal, drawPlanet, drawGlow, drawStar, drawSparkle, makeCanvas, jetSprite, hslHex } };
 
 const hot = window.claude && window.claude.hot;

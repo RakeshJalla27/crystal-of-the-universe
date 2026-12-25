@@ -1,6 +1,6 @@
 // Offline support: keeps the game on the iPad so it works without internet.
 // The version changes with every build, so a new build replaces the old cache.
-const CACHE = 'crystal-a165fc66';
+const CACHE = 'crystal-2da6f727';
 const CORE = ['./', './index.html', './manifest.webmanifest', './fonts/BalooTammudu2.ttf',
   './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
 
