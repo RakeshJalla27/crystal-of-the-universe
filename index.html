@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Crystals of the Universe - by Srijan Jalla</title>
-<meta name="claude:search" content="A space shooter game for iPad where you fly a jet from Earth across the Solar System and imaginary universes to collect a crystal on each planet. You steer by dragging, fire bullets and homing missiles at asteroids, enemy jets and monsters, then beat a final guardian boss and fly home. Colourful hand-drawn space art, planet visits with friendly aliens, a star shop, and English, Telugu and Swedish text.">
+<meta name="claude:search" content="A space shooter game for iPad where you fly a jet from Earth across the Solar System and imaginary universes to collect a crystal on each planet. You steer by dragging, fire bullets and homing missiles at asteroids, enemy jets and monsters, then beat a final guardian boss and fly home. Colourful hand-drawn space art, planet visits with friendly aliens, a star shop, and English and Swedish text.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,12 +19,11 @@
 <style>
 @font-face{font-family:"Baloo Local";src:url("fonts/BalooTammudu2.ttf") format("truetype");font-weight:400 800;font-display:swap}
 :root{--bg:#04051a;--ink:#f1f5ff;--muted:#aab6ea;--cyan:#5ef0ff;--pink:#ff6ad5;--gold:#ffd66b;--glass:rgba(12,16,52,.74);--line:rgba(150,185,255,.3);
-  --font:"Baloo Local","Baloo Tammudu 2",ui-rounded,"SF Pro Rounded","Kohinoor Telugu","Telugu Sangam MN","Noto Sans Telugu",system-ui,sans-serif}
+  --font:"Baloo Local","Baloo Tammudu 2",ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:600 18px/1.3 var(--font);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 body{position:fixed;inset:0}
-body.te{line-height:1.45}
 #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #safe-probe{position:fixed;visibility:hidden;padding-left:env(safe-area-inset-left)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
@@ -58,7 +57,6 @@ svg{width:1em;height:1em;display:block}
 @keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
 .title{font-size:clamp(46px,7.4vw,92px);line-height:1.02;font-weight:800;letter-spacing:.5px;max-width:16ch;
   background:linear-gradient(180deg,#ffffff 10%,#bff8ff 45%,#ff9ee6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(94,240,255,.45))}
-body.te .title{line-height:1.3}
 .byline{font-size:clamp(22px,2.6vw,32px);font-weight:700;color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6);margin-top:-6px}
 .tagline{font-size:clamp(20px,2.4vw,28px);color:#cfe0ff;margin-bottom:10px}
 .lang-row{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;justify-content:center}
@@ -348,12 +346,12 @@ body.portrait #rotate{display:flex}
 'use strict';
 // ============================================================
 //  TEXT IN THREE LANGUAGES
-//  en = English, te = Telugu, sv = Swedish
+//  en = English, sv = Swedish
 //  {p} = planet, {n} = pilot name, {u} = universe, {s} = stars
 //  Edit any line here to change what the game says.
 // ============================================================
-const LANGS = ['en', 'te', 'sv'];
-const LANG_NAMES = { en: 'English', te: 'తెలుగు', sv: 'Svenska' };
+const LANGS = ['en', 'sv'];
+const LANG_NAMES = { en: 'English', sv: 'Svenska' };
 
 const STR = {
   en: {
@@ -437,89 +435,6 @@ const STR = {
     go: 'Go!',
     missionDone: 'All the crystals are home!',
     restartConfirm: 'Start the mission again from Earth?',
-  },
-
-  te: {
-    title: 'విశ్వ స్ఫటికాలు',
-    byline: 'Srijan Jalla రూపొందించిన ఆట',
-    tagline: 'ప్రతి స్ఫటికాన్ని కనుగొనే అంతరిక్ష సాహసం',
-    play: 'ఆడండి',
-    settings: 'సెట్టింగ్‌లు',
-    whoFlies: 'ఈ రోజు ఎవరు ఎగురుతున్నారు?',
-    newPilot: 'కొత్త పైలట్',
-    createPilot: 'మీ పైలట్‌ను తయారు చేయండి',
-    pickChar: 'ఒక పాత్రను ఎంచుకోండి',
-    pilotName: 'పైలట్ పేరు',
-    suitColor: 'సూట్ రంగు',
-    startMission: 'మిషన్ ప్రారంభించండి!',
-    missionIntro: 'విశ్వంలోని అన్ని స్ఫటికాలను సేకరించి, వాటిని భూమికి తిరిగి తీసుకురండి!',
-    crystals: 'స్ఫటికాలు',
-    missiles: 'క్షిపణులు',
-    stars: 'నక్షత్రాలు',
-    health: 'ఆరోగ్యం',
-    nextStop: 'తదుపరి గమ్యం: {p}',
-    fly: 'ఎగరండి!',
-    locked: 'ఇంకా కనుగొనలేదు',
-    done: 'స్ఫటికం సేకరించాం',
-    start: 'మన ఇల్లు',
-    paused: 'విరామం',
-    resume: 'ఎగురుతూ ఉండండి',
-    map: 'మ్యాప్',
-    dragToSteer: 'నడపడానికి వేలితో లాగండి',
-    fire: 'కాల్చు',
-    hintMissile: 'క్షిపణులు పెద్ద శత్రువును వెంటాడుతాయి!',
-    hintPickups: 'బాగుపడటానికి హృదయాలను, ఎక్కువ క్షిపణుల కోసం రాకెట్లను పట్టుకోండి!',
-    arrived: 'చేరుకున్నాం: {p}!',
-    welcome: 'స్వాగతం, {n}! ఇది {p}.',
-    gift: 'ఇక్కడి ప్రజలు మీకు ఒక బహుమతి ఇచ్చారు:',
-    tapCrystal: 'స్ఫటికాన్ని తాకి సేకరించండి!',
-    crystalGot: 'స్ఫటికం దొరికింది!',
-    shop: 'నక్షత్రాల దుకాణం',
-    buyMissiles: '+3 క్షిపణులు',
-    buyRepair: 'పూర్తి మరమ్మత్తు',
-    full: 'ఇప్పటికే నిండుగా ఉంది',
-    continue: 'కొనసాగించు',
-    jetDown: 'అయ్యో! మీ జెట్‌కి మరమ్మత్తు కావాలి.',
-    tryAgain: 'మళ్ళీ ప్రయత్నించండి',
-    entering: '{u}లోకి ప్రవేశిస్తున్నాం!',
-    warning: 'జాగ్రత్త! స్ఫటిక రక్షకుడు వస్తున్నాడు!',
-    bossName: 'స్ఫటిక రక్షకుడు',
-    flyHome: 'భూమికి తిరిగి ఎగరండి!',
-    victory: 'మిషన్ పూర్తయింది!',
-    victoryText: '{n}, మీరు అన్ని స్ఫటికాలను ఇంటికి తెచ్చారు. విశ్వం మళ్ళీ మెరుస్తోంది!',
-    playAgain: 'మళ్ళీ ఆడండి',
-    pilots: 'పైలట్లు',
-    language: 'భాష',
-    sound: 'శబ్దం',
-    music: 'సంగీతం',
-    autofire: 'ఆటో కాల్పులు',
-    difficulty: 'కష్టం స్థాయి',
-    easy: 'సులభం',
-    normal: 'సాధారణం',
-    hard: 'కష్టం',
-    medium: 'మధ్యస్థం',
-    easyDesc: 'మెల్లని శత్రువులు, ఎక్కువ హృదయాలు',
-    mediumDesc: 'నిజమైన అంతరిక్ష యుద్ధం',
-    hardDesc: 'ఎక్కువ శత్రువులు, రెట్టింపు నక్షత్రాలు',
-    hangar: 'హ్యాంగర్',
-    weapons: 'ఆయుధాలు',
-    upgrades: 'అప్‌గ్రేడ్లు',
-    paint: 'జెట్ రంగు',
-    use: 'వాడండి',
-    inUse: 'వాడుతున్నారు',
-    owned: 'మీదే',
-    needStars: 'ఇంకా {s} కావాలి',
-    hangarTip: 'మీ నక్షత్రాలను హ్యాంగర్‌లో ఖర్చు చేయండి!',
-    on: 'ఆన్',
-    off: 'ఆఫ్',
-    close: 'మూసివేయి',
-    deletePilot: '{n}ని తొలగించాలా?',
-    yes: 'అవును',
-    no: 'వద్దు',
-    rotate: 'మీ ఐప్యాడ్‌ను అడ్డంగా తిప్పండి',
-    go: 'వెళ్దాం!',
-    missionDone: 'అన్ని స్ఫటికాలు ఇంటికి చేరాయి!',
-    restartConfirm: 'మిషన్‌ను భూమి నుండి మళ్ళీ ప్రారంభించాలా?',
   },
 
   sv: {
@@ -612,7 +527,7 @@ function T(key, params) {
   if (params) for (const k in params) s = s.split('{' + k + '}').join(params[k]);
   return s;
 }
-// Pick the right language from a {en, te, sv} object
+// Pick the right language from a {en, sv} object
 function N(obj) {
   if (!obj) return '';
   const lang = (typeof settings !== 'undefined' && settings.lang) || 'en';
@@ -625,219 +540,194 @@ function N(obj) {
 const TAU = Math.PI * 2;
 
 const CHARS = [
-  { id: 'boy',     name: { en: 'Space Boy',     te: 'అంతరిక్ష బాలుడు', sv: 'Rymdpojken' },        skin: '#9a6440', hair: '#17110d' },
-  { id: 'girl',    name: { en: 'Star Girl',     te: 'నక్షత్ర బాలిక',   sv: 'Stjärnflickan' },     skin: '#b97a50', hair: '#22140c' },
-  { id: 'captain', name: { en: 'Captain',       te: 'కెప్టెన్',         sv: 'Kaptenen' },          skin: '#87573a', hair: '#231b18' },
-  { id: 'robot',   name: { en: 'Robo-7',        te: 'రోబో-7',          sv: 'Robo-7' } },
-  { id: 'alien',   name: { en: 'Zib the Alien', te: 'గ్రహాంతర జిబ్',    sv: 'Utomjordingen Zib' } },
-  { id: 'cat',     name: { en: 'Comet Cat',     te: 'తోకచుక్క పిల్లి',  sv: 'Kometkatten' } },
+  { id: 'boy',     name: { en: 'Space Boy',     sv: 'Rymdpojken' },        skin: '#9a6440', hair: '#17110d' },
+  { id: 'girl',    name: { en: 'Star Girl',     sv: 'Stjärnflickan' },     skin: '#b97a50', hair: '#22140c' },
+  { id: 'captain', name: { en: 'Captain',       sv: 'Kaptenen' },          skin: '#87573a', hair: '#231b18' },
+  { id: 'robot',   name: { en: 'Robo-7',        sv: 'Robo-7' } },
+  { id: 'alien',   name: { en: 'Zib the Alien', sv: 'Utomjordingen Zib' } },
+  { id: 'cat',     name: { en: 'Comet Cat',     sv: 'Kometkatten' } },
 ];
 const CHAR = Object.fromEntries(CHARS.map(c => [c.id, c]));
 
 const SUITS = ['#35c8ff', '#9b6bff', '#ff5fb4', '#ff5a4e', '#ff9f2e', '#ffd23f', '#3ddc84', '#e9eefc'];
 
 const UNIVERSES = [
-  { id: 'solar',  name: { en: 'Solar System',    te: 'సౌర కుటుంబం',  sv: 'Solsystemet' },
+  { id: 'solar',  name: { en: 'Solar System',    sv: 'Solsystemet' },
     neb: ['#17206a', '#3a1a6e', '#0b4a6e'], monster: '#6fdc7a', enemy: '#ff5a5a',
     planets: ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'] },
-  { id: 'nebula', name: { en: 'Nebula Universe', te: 'నెబ్యులా విశ్వం', sv: 'Nebulosauniversumet' },
+  { id: 'nebula', name: { en: 'Nebula Universe', sv: 'Nebulosauniversumet' },
     neb: ['#5a1470', '#a0206a', '#1d2a7e'], monster: '#ff7ad9', enemy: '#ffb02e',
     planets: ['glimmora', 'frostia', 'pyronix'] },
-  { id: 'prism',  name: { en: 'Prism Universe',  te: 'ప్రిజం విశ్వం',   sv: 'Prismauniversumet' },
+  { id: 'prism',  name: { en: 'Prism Universe',  sv: 'Prismauniversumet' },
     neb: ['#0b5a55', '#16806a', '#3b2a8e'], monster: '#4ff0d0', enemy: '#c27bff',
     planets: ['lumina', 'verdara', 'zephyra'] },
-  { id: 'const',  name: { en: 'Constellations',  te: 'నక్షత్ర మండల విశ్వం', sv: 'Stjärnbilderna' },
+  { id: 'const',  name: { en: 'Constellations',  sv: 'Stjärnbilderna' },
     neb: ['#0a1a4a', '#1d2a7e', '#2a1050'], monster: '#9fb6ff', enemy: '#ffd23f',
     planets: ['orion', 'dipper', 'scorpius', 'pleiades'] },
-  { id: 'ocean',  name: { en: 'Ocean Universe',  te: 'సముద్ర విశ్వం',   sv: 'Havsuniversumet' },
+  { id: 'ocean',  name: { en: 'Ocean Universe',  sv: 'Havsuniversumet' },
     neb: ['#0a3a6e', '#0b5a7a', '#1d2a7e'], monster: '#3fd0ff', enemy: '#ff7a5a',
     planets: ['aquaria', 'coralis', 'bubblon'] },
-  { id: 'robot',  name: { en: 'Robot Galaxy',    te: 'రోబో గెలాక్సీ',    sv: 'Robotgalaxen' },
+  { id: 'robot',  name: { en: 'Robot Galaxy',    sv: 'Robotgalaxen' },
     neb: ['#2a2a3a', '#3a3a5a', '#1a3a4a'], monster: '#c0c8e0', enemy: '#ff3b5c',
     planets: ['gearon', 'voltara', 'chromia'] },
-  { id: 'end',    name: { en: 'End Universe',    te: 'అంతిమ విశ్వం',   sv: 'Slutuniversumet' },
+  { id: 'end',    name: { en: 'End Universe',    sv: 'Slutuniversumet' },
     neb: ['#3a0014', '#5a0a3e', '#14002a'], monster: '#ff3b5c', enemy: '#ff3b5c',
     planets: ['core'] },
 ];
-const HOME_UNI = { id: 'home', name: { en: 'Way Home', te: 'ఇంటి దారి', sv: 'Vägen hem' },
+const HOME_UNI = { id: 'home', name: { en: 'Way Home', sv: 'Vägen hem' },
   neb: ['#0b3a8a', '#2a1a6e', '#0b5a6e', '#5a1470'], monster: '#ff7ad9', enemy: '#ff5a5a', planets: [] };
 const MONSTER_COLORS = ['#6fdc7a', '#ff7ad9', '#4ff0d0', '#ffb02e', '#3fd0ff', '#9fb6ff'];
 
 // look.type picks how the planet is painted (see art.js)
 const PLANETS = {
   earth: {
-    name: { en: 'Earth', te: 'భూమి', sv: 'Jorden' },
+    name: { en: 'Earth', sv: 'Jorden' },
     fact: { en: 'Our home! The only planet where we know there is life.',
-            te: 'మన ఇల్లు! జీవం ఉన్నట్టు మనకు తెలిసిన ఏకైక గ్రహం.',
             sv: 'Vårt hem! Den enda planeten där vi vet att det finns liv.' },
     look: { type: 'earth', c0: '#7fc4ff', c1: '#2a6fd6', c2: '#0b2a66' },
     crystal: '#7fd8ff', people: '#7be36a', gift: { m: 0, heal: 100 }, size: 0.85 },
   mercury: {
-    name: { en: 'Mercury', te: 'బుధుడు', sv: 'Merkurius' },
+    name: { en: 'Mercury', sv: 'Merkurius' },
     fact: { en: 'The smallest planet, and the closest to the Sun.',
-            te: 'అతి చిన్న గ్రహం, సూర్యుడికి అతి దగ్గరగా ఉంటుంది.',
             sv: 'Den minsta planeten, och den som är närmast solen.' },
     look: { type: 'craters', c0: '#e0dad2', c1: '#9b948c', c2: '#45403b' },
     crystal: '#b9e3ff', people: '#c9b8ff', gift: { m: 2, heal: 60 }, size: 0.55 },
   venus: {
-    name: { en: 'Venus', te: 'శుక్రుడు', sv: 'Venus' },
+    name: { en: 'Venus', sv: 'Venus' },
     fact: { en: 'The hottest planet. It is hotter than an oven!',
-            te: 'అత్యంత వేడి గ్రహం. ఇది ఓవెన్ కంటే వేడిగా ఉంటుంది!',
             sv: 'Den hetaste planeten. Den är varmare än en ugn!' },
     look: { type: 'clouds', c0: '#fff0c2', c1: '#e7bd72', c2: '#7d4f22' },
     crystal: '#ffe17a', people: '#ffcf6b', gift: { m: 3, heal: 50 }, size: 0.75 },
   mars: {
-    name: { en: 'Mars', te: 'అంగారకుడు', sv: 'Mars' },
+    name: { en: 'Mars', sv: 'Mars' },
     fact: { en: 'The Red Planet. Its red dust is a lot like rust!',
-            te: 'ఎర్ర గ్రహం. దాని ఎర్రటి దుమ్ము తుప్పు లాంటిది!',
             sv: 'Den röda planeten. Dess röda damm liknar rost!' },
     look: { type: 'mars', c0: '#ffa275', c1: '#d1532c', c2: '#55190c' },
     crystal: '#ff6b6b', people: '#7be36a', gift: { m: 2, heal: 100 }, size: 0.65 },
   jupiter: {
-    name: { en: 'Jupiter', te: 'బృహస్పతి', sv: 'Jupiter' },
+    name: { en: 'Jupiter', sv: 'Jupiter' },
     fact: { en: 'The biggest planet. Its red spot is a giant storm!',
-            te: 'అతి పెద్ద గ్రహం. దాని ఎర్ర మచ్చ ఒక పెద్ద తుఫాను!',
             sv: 'Den största planeten. Den röda fläcken är en jättestorm!' },
     look: { type: 'jupiter', c0: '#f6e0c0', c1: '#d2a06e', c2: '#5e3a20' },
     crystal: '#ffb36b', people: '#ff9e6b', gift: { m: 4, heal: 60 }, size: 1.25 },
   saturn: {
-    name: { en: 'Saturn', te: 'శని', sv: 'Saturnus' },
+    name: { en: 'Saturn', sv: 'Saturnus' },
     fact: { en: 'Its beautiful rings are made of ice and rock.',
-            te: 'దాని అందమైన వలయాలు మంచు మరియు రాళ్లతో తయారయ్యాయి.',
             sv: 'Dess vackra ringar är gjorda av is och sten.' },
     look: { type: 'bands', c0: '#fbecc0', c1: '#dfbd78', c2: '#6e5024', ring: '#eadcb0', ringTilt: -0.32 },
     crystal: '#ffe9a8', people: '#ffd6f0', gift: { m: 3, heal: 100 }, size: 1.0 },
   uranus: {
-    name: { en: 'Uranus', te: 'యురేనస్', sv: 'Uranus' },
+    name: { en: 'Uranus', sv: 'Uranus' },
     fact: { en: 'This planet spins while lying on its side!',
-            te: 'ఈ గ్రహం పక్కకు పడుకుని తిరుగుతుంది!',
             sv: 'Den här planeten snurrar liggande på sidan!' },
     look: { type: 'plain', c0: '#d7fbff', c1: '#7fe0e8', c2: '#215f6e', ring: '#c9f6ff', ringTilt: 1.38, ringSquash: 0.22,
             rings: [[1.45, 0.025, 0.45], [1.6, 0.03, 0.35]] },
     crystal: '#7ff6ff', people: '#7ff6ff', gift: { m: 3, heal: 60 }, size: 0.9 },
   neptune: {
-    name: { en: 'Neptune', te: 'నెప్ట్యూన్', sv: 'Neptunus' },
+    name: { en: 'Neptune', sv: 'Neptunus' },
     fact: { en: 'The farthest planet, with the fastest winds.',
-            te: 'అత్యంత దూరంలో ఉన్న గ్రహం, అత్యంత వేగవంతమైన గాలులతో.',
             sv: 'Planeten längst bort, med de snabbaste vindarna.' },
     look: { type: 'storm', c0: '#9ab8ff', c1: '#3456e0', c2: '#0c1660' },
     crystal: '#5b7cff', people: '#8fb0ff', gift: { m: 4, heal: 100 }, size: 0.9 },
   glimmora: {
-    name: { en: 'Glimmora', te: 'గ్లిమ్మోరా', sv: 'Glimmora' },
+    name: { en: 'Glimmora', sv: 'Glimmora' },
     fact: { en: 'Mountains of glittering glass sparkle everywhere.',
-            te: 'మెరిసే గాజు పర్వతాలు అంతటా మెరుస్తాయి.',
             sv: 'Berg av glittrande glas gnistrar överallt.' },
     look: { type: 'crystal', c0: '#ffd1ff', c1: '#b55cf0', c2: '#2e0e5e' },
     crystal: '#e08bff', people: '#e08bff', gift: { m: 3, heal: 80 }, size: 0.95 },
   frostia: {
-    name: { en: 'Frostia', te: 'ఫ్రాస్టియా', sv: 'Frostia' },
+    name: { en: 'Frostia', sv: 'Frostia' },
     fact: { en: 'Ice crystals sing when the wind blows.',
-            te: 'గాలి వీచినప్పుడు మంచు స్ఫటికాలు పాడతాయి.',
             sv: 'Iskristaller sjunger när vinden blåser.' },
     look: { type: 'ice', c0: '#ffffff', c1: '#9fdcff', c2: '#22608e' },
     crystal: '#c8f4ff', people: '#c8f4ff', gift: { m: 4, heal: 60 }, size: 0.85 },
   pyronix: {
-    name: { en: 'Pyronix', te: 'పైరోనిక్స్', sv: 'Pyronix' },
+    name: { en: 'Pyronix', sv: 'Pyronix' },
     fact: { en: 'Rivers of lava glow like orange jewels.',
-            te: 'లావా నదులు నారింజ రత్నాల్లా మెరుస్తాయి.',
             sv: 'Floder av lava lyser som orangea juveler.' },
     look: { type: 'lava', c0: '#8a3a22', c1: '#4a1810', c2: '#160504' },
     crystal: '#ff7a2e', people: '#ff9a4e', gift: { m: 3, heal: 100 }, size: 1.0 },
   lumina: {
-    name: { en: 'Lumina', te: 'ల్యూమినా', sv: 'Lumina' },
+    name: { en: 'Lumina', sv: 'Lumina' },
     fact: { en: 'Glowing plants light up the night.',
-            te: 'మెరిసే మొక్కలు రాత్రిని వెలిగిస్తాయి.',
             sv: 'Lysande växter lyser upp natten.' },
     look: { type: 'glow', c0: '#5fd0b8', c1: '#1d6e66', c2: '#06242a' },
     crystal: '#7dffb0', people: '#7dffb0', gift: { m: 4, heal: 80 }, size: 0.9 },
   verdara: {
-    name: { en: 'Verdara', te: 'వెర్డారా', sv: 'Verdara' },
+    name: { en: 'Verdara', sv: 'Verdara' },
     fact: { en: 'Giant crystal trees grow in green forests.',
-            te: 'పచ్చని అడవుల్లో పెద్ద స్ఫటిక చెట్లు పెరుగుతాయి.',
             sv: 'Jättelika kristallträd växer i gröna skogar.' },
     look: { type: 'forest', c0: '#c8ff9a', c1: '#3fae4a', c2: '#0e3a1a' },
     crystal: '#8dff6b', people: '#a6ff6b', gift: { m: 4, heal: 100 }, size: 1.0 },
   zephyra: {
-    name: { en: 'Zephyra', te: 'జెఫైరా', sv: 'Zephyra' },
+    name: { en: 'Zephyra', sv: 'Zephyra' },
     fact: { en: 'Islands float in soft pink clouds.',
-            te: 'మెత్తని గులాబీ మేఘాల్లో ద్వీపాలు తేలుతాయి.',
             sv: 'Öar svävar i mjuka rosa moln.' },
     look: { type: 'clouds2', c0: '#ffe0f2', c1: '#ff8fc8', c2: '#6e2462' },
     crystal: '#ff9be0', people: '#ffb3e6', gift: { m: 5, heal: 100 }, size: 0.95 },
   orion: {
-    name: { en: 'Orion', te: 'ఓరియన్', sv: 'Orion' },
+    name: { en: 'Orion', sv: 'Orion' },
     fact: { en: 'Orion the Hunter. Look for the three bright stars of his belt in a row!',
-            te: 'ఓరియన్ వేటగాడు. అతని నడుము పట్టీలో వరుసగా ఉన్న మూడు ప్రకాశవంతమైన నక్షత్రాలను కనుగొనండి!',
             sv: 'Orion jägaren. Leta efter de tre klara stjärnorna i rad i hans bälte!' },
     look: { type: 'starworld', c0: '#9fc2ff', c1: '#28408e', c2: '#070c2e', star: '#d8e8ff' },
     crystal: '#9fd0ff', people: '#9fc2ff', gift: { m: 4, heal: 80 }, size: 0.95 },
   dipper: {
-    name: { en: 'Big Dipper', te: 'సప్తర్షి మండలం', sv: 'Karlavagnen' },
+    name: { en: 'Big Dipper', sv: 'Karlavagnen' },
     fact: { en: 'Seven bright stars make the Big Dipper. In India they are called the Saptarishi.',
-            te: 'ఏడు ప్రకాశవంతమైన నక్షత్రాలు ఈ మండలాన్ని తయారు చేస్తాయి. వీటినే సప్తర్షులు అంటారు.',
             sv: 'Sju klara stjärnor bildar Karlavagnen. I Indien kallas de Saptarishi.' },
     look: { type: 'starworld', c0: '#ffe08a', c1: '#4a3a8e', c2: '#0e0a2e', star: '#fff3c0' },
     crystal: '#ffe08a', people: '#ffd66b', gift: { m: 4, heal: 100 }, size: 1.0 },
   scorpius: {
-    name: { en: 'Scorpius', te: 'వృశ్చికం', sv: 'Skorpionen' },
+    name: { en: 'Scorpius', sv: 'Skorpionen' },
     fact: { en: 'Scorpius looks like a scorpion. Its heart is the red star Antares.',
-            te: 'వృశ్చికం తేలు ఆకారంలో ఉంటుంది. దాని గుండె ఎర్రని నక్షత్రం జ్యేష్ఠ (అంటారెస్).',
             sv: 'Skorpionen ser ut som en skorpion. Dess hjärta är den röda stjärnan Antares.' },
     look: { type: 'starworld', c0: '#ff9a7a', c1: '#5a1a3a', c2: '#14041a', star: '#ffd8c8' },
     crystal: '#ff6b5a', people: '#ff9a7a', gift: { m: 4, heal: 80 }, size: 0.95 },
   pleiades: {
-    name: { en: 'Pleiades', te: 'కృత్తిక', sv: 'Plejaderna' },
+    name: { en: 'Pleiades', sv: 'Plejaderna' },
     fact: { en: 'The Seven Sisters: a cluster of young, bright blue stars.',
-            te: 'కృత్తిక: యువ, ప్రకాశవంతమైన నీలి నక్షత్రాల గుంపు.',
             sv: 'Sju systrarna: en hop av unga, klarblå stjärnor.' },
     look: { type: 'starworld', c0: '#a8d8ff', c1: '#1d4a9e', c2: '#06123a', star: '#e0f4ff' },
     crystal: '#7fc8ff', people: '#a8d8ff', gift: { m: 5, heal: 100 }, size: 0.9 },
   aquaria: {
-    name: { en: 'Aquaria', te: 'ఆక్వేరియా', sv: 'Aquaria' },
+    name: { en: 'Aquaria', sv: 'Aquaria' },
     fact: { en: 'A planet covered by one giant, sparkling ocean.',
-            te: 'ఒకే పెద్ద, మెరిసే సముద్రంతో కప్పబడిన గ్రహం.',
             sv: 'En planet täckt av ett enda jättestort, glittrande hav.' },
     look: { type: 'ocean', c0: '#8fe8ff', c1: '#1a7ad8', c2: '#062a66' },
     crystal: '#5fe0ff', people: '#5fe0ff', gift: { m: 4, heal: 80 }, size: 1.0 },
   coralis: {
-    name: { en: 'Coralis', te: 'కోరాలిస్', sv: 'Coralis' },
+    name: { en: 'Coralis', sv: 'Coralis' },
     fact: { en: 'Rainbow coral reefs glow under the water.',
-            te: 'నీటి కింద ఇంద్రధనుస్సు రంగుల పగడపు దిబ్బలు మెరుస్తాయి.',
             sv: 'Regnbågsfärgade korallrev lyser under vattnet.' },
     look: { type: 'coral', c0: '#7ff0e0', c1: '#1a8a9e', c2: '#06303a' },
     crystal: '#ff8fb0', people: '#ff9fc0', gift: { m: 4, heal: 100 }, size: 0.9 },
   bubblon: {
-    name: { en: 'Bubblon', te: 'బబ్లాన్', sv: 'Bubblon' },
+    name: { en: 'Bubblon', sv: 'Bubblon' },
     fact: { en: 'Giant bubbles float up into the sky here.',
-            te: 'ఇక్కడ పెద్ద పెద్ద బుడగలు ఆకాశంలోకి తేలుతాయి.',
             sv: 'Här svävar jättelika bubblor upp mot himlen.' },
     look: { type: 'bubble', c0: '#e0d8ff', c1: '#7a8ae8', c2: '#262a6e' },
     crystal: '#c8b8ff', people: '#d0c8ff', gift: { m: 5, heal: 80 }, size: 0.95 },
   gearon: {
-    name: { en: 'Gearon', te: 'గియరాన్', sv: 'Gearon' },
+    name: { en: 'Gearon', sv: 'Gearon' },
     fact: { en: 'Giant gears turn to keep this planet spinning.',
-            te: 'ఈ గ్రహం తిరుగుతూ ఉండటానికి పెద్ద గేర్లు తిరుగుతాయి.',
             sv: 'Jättelika kugghjul snurrar så att planeten snurrar.' },
     look: { type: 'gears', c0: '#f0d8a8', c1: '#a07a4a', c2: '#3a2a1a' },
     crystal: '#ffc06b', people: '#ffc06b', gift: { m: 5, heal: 80 }, size: 1.05 },
   voltara: {
-    name: { en: 'Voltara', te: 'వోల్టారా', sv: 'Voltara' },
+    name: { en: 'Voltara', sv: 'Voltara' },
     fact: { en: 'Electric rivers zap across glowing circuits.',
-            te: 'మెరిసే సర్క్యూట్ల మీదుగా విద్యుత్ నదులు ప్రవహిస్తాయి.',
             sv: 'Elektriska floder blixtrar över lysande kretsar.' },
     look: { type: 'circuit', c0: '#5aa86a', c1: '#14402a', c2: '#04140a' },
     crystal: '#7dff6b', people: '#a6ff6b', gift: { m: 5, heal: 100 }, size: 0.95 },
   chromia: {
-    name: { en: 'Chromia', te: 'క్రోమియా', sv: 'Chromia' },
+    name: { en: 'Chromia', sv: 'Chromia' },
     fact: { en: 'A shiny silver planet, polished like a mirror.',
-            te: 'అద్దంలా మెరిసే వెండి గ్రహం.',
             sv: 'En blank silverplanet, polerad som en spegel.' },
     look: { type: 'metal', c0: '#ffffff', c1: '#a8b4cc', c2: '#3a4258' },
     crystal: '#e0e8ff', people: '#c9d2e6', gift: { m: 6, heal: 100 }, size: 1.0 },
   core: {
-    name: { en: 'Crystal Core', te: 'స్ఫటిక కేంద్రం', sv: 'Kristallkärnan' },
+    name: { en: 'Crystal Core', sv: 'Kristallkärnan' },
     fact: { en: 'The last crystal is here, guarded by monsters!',
-            te: 'చివరి స్ఫటికం ఇక్కడే ఉంది, రాక్షసులు కాపలా కాస్తున్నారు!',
             sv: 'Den sista kristallen finns här, bevakad av monster!' },
     look: { type: 'core', c0: '#ff4f7a', c1: '#3a0a2a', c2: '#0a0010' },
     crystal: 'rainbow', people: '#ffffff', gift: { m: 6, heal: 100 }, size: 1.2 },
@@ -880,40 +770,40 @@ const COST_MISSILES = 8, COST_REPAIR = 10, START_MISSILES = 5;
 // ---- Hangar: things to buy with stars ----
 const WEAPONS = [
   { id: 'blaster', cost: 0,
-    name: { en: 'Blaster', te: 'బ్లాస్టర్', sv: 'Blaster' },
-    desc: { en: 'Fast bullets that never run out.', te: 'ఎప్పటికీ అయిపోని వేగవంతమైన బుల్లెట్లు.', sv: 'Snabba skott som aldrig tar slut.' } },
+    name: { en: 'Blaster', sv: 'Blaster' },
+    desc: { en: 'Fast bullets that never run out.', sv: 'Snabba skott som aldrig tar slut.' } },
   { id: 'triple', cost: 35,
-    name: { en: 'Triple Shot', te: 'ట్రిపుల్ షాట్', sv: 'Trippelskott' },
-    desc: { en: 'Fires three bullets at once.', te: 'ఒకేసారి మూడు బుల్లెట్లు కాలుస్తుంది.', sv: 'Skjuter tre skott på en gång.' } },
+    name: { en: 'Triple Shot', sv: 'Trippelskott' },
+    desc: { en: 'Fires three bullets at once.', sv: 'Skjuter tre skott på en gång.' } },
   { id: 'flame', cost: 60,
-    name: { en: 'Flame Thrower', te: 'మంటల తుపాకి', sv: 'Eldkastare' },
-    desc: { en: 'A blast of fire that melts enemies up close and burns their shots.', te: 'దగ్గరగా ఉన్న శత్రువులను కరిగించి, వాటి తూటాలను కాల్చేసే మంటల జ్వాల.', sv: 'En eldstråle som smälter fiender på nära håll och bränner deras skott.' } },
+    name: { en: 'Flame Thrower', sv: 'Eldkastare' },
+    desc: { en: 'A blast of fire that melts enemies up close and burns their shots.', sv: 'En eldstråle som smälter fiender på nära håll och bränner deras skott.' } },
   { id: 'laser', cost: 90,
-    name: { en: 'Laser Beam', te: 'లేజర్ కిరణం', sv: 'Laserstråle' },
-    desc: { en: 'A long beam that cuts through everything in a line.', te: 'వరుసలో ఉన్న అన్నిటినీ చీల్చే పొడవైన కిరణం.', sv: 'En lång stråle som skär genom allt i en rad.' } },
+    name: { en: 'Laser Beam', sv: 'Laserstråle' },
+    desc: { en: 'A long beam that cuts through everything in a line.', sv: 'En lång stråle som skär genom allt i en rad.' } },
 ];
 const UPGRADES = [
   { id: 'armor1', cost: 40,
-    name: { en: 'Armor I', te: 'కవచం I', sv: 'Pansar I' },
-    desc: { en: '+25 max health.', te: '+25 గరిష్ఠ ఆరోగ్యం.', sv: '+25 max hälsa.' } },
+    name: { en: 'Armor I', sv: 'Pansar I' },
+    desc: { en: '+25 max health.', sv: '+25 max hälsa.' } },
   { id: 'armor2', cost: 80, needs: 'armor1',
-    name: { en: 'Armor II', te: 'కవచం II', sv: 'Pansar II' },
-    desc: { en: '+25 more max health.', te: 'మరో +25 గరిష్ఠ ఆరోగ్యం.', sv: '+25 till max hälsa.' } },
+    name: { en: 'Armor II', sv: 'Pansar II' },
+    desc: { en: '+25 more max health.', sv: '+25 till max hälsa.' } },
   { id: 'magnet', cost: 30,
-    name: { en: 'Star Magnet', te: 'నక్షత్ర అయస్కాంతం', sv: 'Stjärnmagnet' },
-    desc: { en: 'Pulls in stars and pickups from far away.', te: 'దూరం నుండే నక్షత్రాలను, వస్తువులను లాగుతుంది.', sv: 'Drar till sig stjärnor och saker på långt håll.' } },
+    name: { en: 'Star Magnet', sv: 'Stjärnmagnet' },
+    desc: { en: 'Pulls in stars and pickups from far away.', sv: 'Drar till sig stjärnor och saker på långt håll.' } },
   { id: 'rack', cost: 35,
-    name: { en: 'Missile Rack', te: 'క్షిపణి రాక్', sv: 'Missilställ' },
-    desc: { en: 'Carry up to 25 missiles.', te: '25 క్షిపణుల వరకు మోయగలదు.', sv: 'Bär upp till 25 missiler.' } },
+    name: { en: 'Missile Rack', sv: 'Missilställ' },
+    desc: { en: 'Carry up to 25 missiles.', sv: 'Bär upp till 25 missiler.' } },
 ];
 const PAINTS = [
-  { id: 'suit', cost: 0, name: { en: 'Suit color', te: 'సూట్ రంగు', sv: 'Dräktfärg' } },
-  { id: 'chrome', cost: 20, name: { en: 'Chrome', te: 'క్రోమ్', sv: 'Krom' }, main: '#aab7d6', hull: ['#ffffff', '#c9d2e6', '#5d6886'] },
-  { id: 'fire', cost: 20, name: { en: 'Fire', te: 'అగ్ని', sv: 'Eld' }, main: '#ff4d1a', hull: ['#ffe8cc', '#ff9a4a', '#a3201a'], deco: 'flames' },
-  { id: 'ice', cost: 20, name: { en: 'Ice', te: 'మంచు', sv: 'Is' }, main: '#5fd8ff', hull: ['#ffffff', '#d4f6ff', '#5aaed8'], deco: 'frost' },
-  { id: 'gold', cost: 25, name: { en: 'Gold', te: 'బంగారం', sv: 'Guld' }, main: '#ffc93d', hull: ['#fff6cf', '#f5c542', '#9a6a12'] },
-  { id: 'galaxy', cost: 30, name: { en: 'Galaxy', te: 'గెలాక్సీ', sv: 'Galax' }, main: '#9b6bff', hull: ['#5a3aae', '#2a1a6e', '#0a0828'], deco: 'stars' },
-  { id: 'rainbow', cost: 50, name: { en: 'Rainbow', te: 'ఇంద్రధనుస్సు', sv: 'Regnbåge' }, main: 'rainbow', hull: ['#ffffff', '#d4dcef', '#7d8ab0'] },
+  { id: 'suit', cost: 0, name: { en: 'Suit color', sv: 'Dräktfärg' } },
+  { id: 'chrome', cost: 20, name: { en: 'Chrome', sv: 'Krom' }, main: '#aab7d6', hull: ['#ffffff', '#c9d2e6', '#5d6886'] },
+  { id: 'fire', cost: 20, name: { en: 'Fire', sv: 'Eld' }, main: '#ff4d1a', hull: ['#ffe8cc', '#ff9a4a', '#a3201a'], deco: 'flames' },
+  { id: 'ice', cost: 20, name: { en: 'Ice', sv: 'Is' }, main: '#5fd8ff', hull: ['#ffffff', '#d4f6ff', '#5aaed8'], deco: 'frost' },
+  { id: 'gold', cost: 25, name: { en: 'Gold', sv: 'Guld' }, main: '#ffc93d', hull: ['#fff6cf', '#f5c542', '#9a6a12'] },
+  { id: 'galaxy', cost: 30, name: { en: 'Galaxy', sv: 'Galax' }, main: '#9b6bff', hull: ['#5a3aae', '#2a1a6e', '#0a0828'], deco: 'stars' },
+  { id: 'rainbow', cost: 50, name: { en: 'Rainbow', sv: 'Regnbåge' }, main: 'rainbow', hull: ['#ffffff', '#d4dcef', '#7d8ab0'] },
 ];
 const SHOP_ITEMS = Object.fromEntries([...WEAPONS, ...UPGRADES, ...PAINTS].map(i => [i.id, i]));
 function owns(P, id) { return !!P && Array.isArray(P.owned) && P.owned.includes(id); }
@@ -1814,7 +1704,7 @@ const F = { p: null };   // current flight
 const V = {};            // current planet visit
 const VIC = { parts: [] };
 const input = { keys: {}, fire: false, steerId: null, lx: 0, ly: 0 };
-const FONT = '"Baloo Local","Baloo Tammudu 2",ui-rounded,"SF Pro Rounded","Kohinoor Telugu","Noto Sans Telugu",system-ui,sans-serif';
+const FONT = '"Baloo Local","Baloo Tammudu 2",ui-rounded,"SF Pro Rounded",system-ui,sans-serif';
 
 function prof() { return save.profiles.find(p => p.id === save.current); }
 
@@ -2472,7 +2362,6 @@ function setMode(m) {
 }
 function applyI18n() {
   document.documentElement.lang = settings.lang;
-  document.body.classList.toggle('te', settings.lang === 'te');
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T(el.dataset.t); });
   document.title = T('title') + ' - ' + T('byline');
 }
@@ -2871,6 +2760,7 @@ function loadSave(data) {
       for (const P of save.profiles) if ((P.progress | 0) >= 13) { P.progress = ROUTE.indexOf('orion'); P.completed = false; }
     }
   }
+  if (!STR[save.settings.lang]) save.settings.lang = 'en';
   save.v = 2;
   for (const P of save.profiles) fixPilot(P, save.settings.diff);
   settings = save.settings;

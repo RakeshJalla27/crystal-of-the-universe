@@ -42,7 +42,7 @@ Upload the changed files to the repo again. The iPad picks up the new version th
 - **Hangar:** spend stars on weapons (Triple Shot, Flame Thrower, Laser Beam), upgrades (Armor, Star Magnet, Missile Rack) and jet paint jobs.
 - **Switching weapons:** every weapon you own appears as a round button along the bottom while flying. Tap one to switch (keys 1-4 on a keyboard).
 - Each player creates their own pilot (character, name, suit color). Progress is saved per pilot on the iPad.
-- **Settings:** language (English, Telugu, Swedish), auto-fire, sound and music.
+- **Settings:** language (English or Swedish), auto-fire, sound and music.
 
 ## Changing text or game balance
 
